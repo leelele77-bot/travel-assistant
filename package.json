@@ -1,0 +1,6 @@
+{
+  "name": "travel-assistant",
+  "private": true,
+  "type": "module",
+  "description": "旅行助手：纯前端 PWA，无构建工具，ES 模块"
+}

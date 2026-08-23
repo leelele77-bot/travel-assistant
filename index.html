@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>旅行助手</title>
+  <meta name="description" content="随身旅行助手：行程记录、备忘录、目的地指南、天气速查">
+  <meta name="theme-color" content="#5B9BD5">
+  <!-- 桌面浏览器标签页图标（生成 PWA 图标后生效） -->
+  <link rel="icon" href="./icons/icon-192.png">
+  <!-- PWA 清单 -->
+  <link rel="manifest" href="./manifest.json">
+  <!-- iPhone 添加到主屏幕 -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="旅行助手">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <!-- 顶部栏：返回按钮 + 标题 + 设置 -->
+  <header id="topbar">
+    <button class="icon-btn" id="backBtn" aria-label="返回" style="visibility:hidden">‹</button>
+    <h1 id="pageTitle">行程</h1>
+    <button class="icon-btn" id="settingsBtn" aria-label="设置">⚙</button>
+  </header>
+
+  <!-- 所有页面内容都渲染到这里 -->
+  <main id="view"></main>
+
+  <!-- 底部导航 -->
+  <nav id="tabbar">
+    <a href="#/trips" data-tab="trips"><span class="tab-icon">✈️</span><span>行程</span></a>
+    <a href="#/memos" data-tab="memos"><span class="tab-icon">📝</span><span>备忘录</span></a>
+    <a href="#/guide" data-tab="guide"><span class="tab-icon">📖</span><span>指南</span></a>
+  </nav>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
