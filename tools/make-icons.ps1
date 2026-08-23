@@ -42,7 +42,7 @@ function New-Icon([int]$size, [bool]$rounded, [int]$glyphSize, [string]$fileName
   $fmt.LineAlignment = [System.Drawing.StringAlignment]::Center
   $x = [float]($size / 2)
   $y = [float]($size / 2 + $size * 0.02)
-  $g.DrawString('旅', $font, [System.Drawing.Brushes]::White, $x, $y, $fmt)
+  $g.DrawString('楽', $font, [System.Drawing.Brushes]::White, $x, $y, $fmt)
 
   $outPath = Join-Path $outDir $fileName
   $bmp.Save($outPath, [System.Drawing.Imaging.ImageFormat]::Png)

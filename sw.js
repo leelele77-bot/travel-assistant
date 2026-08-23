@@ -2,7 +2,7 @@
  * 重要：每次修改代码并发布后，都要把下面 VERSION 加 1（v1 → v2 → v3……），
  * 否则手机/电脑上可能一直用旧版本。
  */
-var VERSION = 'v1';
+var VERSION = 'v2';
 var APP_SHELL = 'app-shell-' + VERSION;
 
 // 需要预先缓存的全部文件（相对路径，适配 GitHub Pages 子目录）
