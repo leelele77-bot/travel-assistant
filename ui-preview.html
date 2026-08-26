@@ -3,40 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>楽Travel · UI 视觉预览</title>
+<title>LOVE TRAVEL · UI 视觉预览</title>
 <!--
-  ============ 楽Travel UI 视觉预览页 ============
-  这是【预览页】，正式应用还没有改。看完后告诉我：
-  1) 色板/字体/手感是否喜欢  2) 三个图标候选选哪个  3) 要调整的地方
-  风格参考：清水裕子（Yuko Shimizu）的浮世绘风复古手绘（仅借鉴风格感觉，全部插画为原创）
-  手绘技法说明（后续正式版沿用）：
-  - 手抖墨线：贝塞尔控制点给 ±1.5px 偏移，看起来像手画的
-  - 马克笔色块：墨线后面偏移 2-4px 的半透明色块
-  - 贴纸徽章：白底 + 墨线描边 + 微旋转
-  - 日式纹样：波浪纹（青海波）、红色印章落款、放射线太阳
+  ============ LOVE TRAVEL UI 视觉预览页（v2：莫兰迪高级感） ============
+  按用户反馈改版：莫兰迪低饱和配色 / 去掉描边 / 柔和高级的扁平插画 / tab弹跳变小 / 改名 LOVE TRAVEL / 文字标图标
+  全部插画为原创；正式应用还没有改，看完后告诉我修改意见。
 -->
 <style>
-/* ============ 设计令牌（正式版将直接进 style.css 的 :root） ============ */
+/* ============ 设计令牌（莫兰迪系） ============ */
 :root {
-  --paper: #FBF5E6;        /* 页面纸底：奶油米黄 */
-  --paper-deep: #F3EAD2;   /* 深一档纸色 */
-  --card: #FFFCF2;         /* 米白纸卡 */
-  --ink: #33302B;          /* 墨水黑：正文 + 描边 */
-  --ink-2: #6E6350;        /* 次要文字 */
-  --border: #E8DDBE;       /* 纸边分隔线 */
-  --yellow: #FFD166;       /* 主色：奶油黄 */
-  --yellow-deep: #F2B33D;  /* 深黄（按下） */
-  --yellow-soft: #FFE9B8;  /* 浅黄底 */
-  --yellow-ink: #5F4300;   /* ★ 黄底上的文字色（铁律：永不用白字放黄底） */
-  --blue: #5B9BD5;         /* 保留的淡蓝（次色） */
-  --blue-deep: #477FB5;
-  --blue-soft: #DEEAF7;
-  --coral: #FF7E67;        /* 马克笔珊瑚 */
-  --mint: #6FD6AE;         /* 马克笔薄荷 */
-  --sky: #7FC4EF;          /* 马克笔天蓝 */
-  --seal: #C94F3D;         /* 红色印章 */
-  --danger: #D95848;
-  --shadow: 0 2px 10px rgba(90,70,30,.10);
+  --bg: #F7F3EC;            /* 奶油白底 */
+  --bg-deep: #EFE9DE;
+  --card: #FFFEFB;          /* 暖白卡片 */
+  --text: #4A4742;          /* 深暖灰（正文） */
+  --text-2: #96907F;        /* 次要灰 */
+  --blue: #A6B8C6;          /* 雾蓝（主色） */
+  --blue-deep: #7E94A6;
+  --blue-soft: #E3EAEF;
+  --pink: #D9A8A5;          /* 灰粉 */
+  --pink-soft: #F3E4E1;
+  --heart: #C97F7B;         /* 爱心玫瑰 */
+  --sage: #B5C4B1;          /* 鼠尾草绿 */
+  --sage-soft: #E7ECE2;
+  --lav: #B7A8C0;           /* 灰紫 */
+  --lav-soft: #EBE6EF;
+  --sand: #D6C7B0;          /* 暖沙 */
+  --sand-soft: #F0E9DB;
+  --sun: #E3C88F;           /* 灰黄 */
+  --sun-soft: #F5ECD9;
+  --shadow: 0 6px 16px rgba(122,108,86,.12);
+  --shadow-lg: 0 10px 26px rgba(122,108,86,.16);
   /* 字体 */
   --font-title: 'ZCOOL KuaiLe', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-body: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
@@ -49,7 +45,7 @@
   font-family: 'ZCOOL KuaiLe';
   src: url('./fonts/ZCOOLKuaiLe-subset.woff2') format('woff2'),
        url('./fonts/ZCOOLKuaiLe-Regular.ttf') format('truetype');
-  font-display: swap; /* 字体没下载完先用系统字体，不白屏 */
+  font-display: swap;
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
@@ -57,150 +53,141 @@
 
 * { box-sizing: border-box; }
 body {
-  margin: 0; background: #EFE6CD; color: var(--ink);
+  margin: 0; background: var(--bg-deep); color: var(--text);
   font-family: var(--font-body);
   -webkit-tap-highlight-color: transparent;
 }
 .phone {
   max-width: 430px; margin: 0 auto; min-height: 100dvh;
-  background: var(--paper); position: relative;
-  padding-bottom: 110px; /* 给底部试玩tab留位 */
-  box-shadow: 0 0 44px rgba(90,70,30,.20);
+  background: var(--bg); position: relative;
+  padding-bottom: 110px;
+  box-shadow: 0 0 44px rgba(122,108,86,.18);
 }
 
 /* ---------- 封面 ---------- */
-.cover {
-  padding: 30px 22px 22px; position: relative; overflow: hidden;
-  background-image: radial-gradient(var(--border) 1.2px, transparent 1.2px);
-  background-size: 22px 22px; /* 点阵纸纹 */
+.cover { padding: 34px 24px 24px; position: relative; overflow: hidden; }
+.cover .halo { /* 雾蓝柔光圆 */
+  position: absolute; right: -60px; top: -50px; width: 220px; height: 220px;
+  background: radial-gradient(circle, var(--blue-soft) 0%, rgba(227,234,239,0) 70%);
+  z-index: 0;
 }
-.cover .wordmark { position: relative; display: inline-block; }
 .cover h1 {
-  font-family: var(--font-title); font-size: 46px; margin: 0 0 4px;
+  font-family: var(--font-title); font-size: 40px; margin: 0 0 2px;
   letter-spacing: 1px; position: relative; z-index: 1;
+  display: flex; align-items: center; gap: 8px;
 }
-.cover .blob { /* 字标背后的歪斜马克笔块 */
-  position: absolute; left: -8px; top: 4px; width: 190px; height: 62px;
-  background: var(--yellow); opacity: .8; border-radius: 30px;
-  transform: rotate(-4deg); z-index: 0;
-}
-.cover .sub { font-size: 13px; color: var(--ink-2); margin: 8px 0 2px; position: relative; z-index: 1; }
+.cover h1 .heart { color: var(--heart); font-size: 30px; }
+.cover .sub { font-size: 13px; color: var(--text-2); margin: 6px 0 2px; position: relative; z-index: 1; }
 .cover .note {
-  font-size: 12px; color: var(--ink-2); background: var(--card);
-  border: 2px solid var(--ink); border-radius: 10px; padding: 10px 12px;
-  margin-top: 14px; position: relative; z-index: 1; line-height: 1.7;
+  font-size: 12px; color: var(--text-2); background: var(--card);
+  border-radius: 16px; padding: 12px 14px; margin-top: 16px;
+  box-shadow: var(--shadow); position: relative; z-index: 1; line-height: 1.8;
 }
-.cover .mascot { position: absolute; right: 10px; top: 14px; width: 84px; height: 84px; z-index: 1; }
-.cover .seal { position: absolute; right: 88px; top: 62px; width: 34px; height: 34px; }
-.wave-row { display: block; width: 100%; height: 18px; margin-top: 4px; }
+.cover .mascot { position: absolute; right: 16px; top: 26px; width: 88px; height: 88px; z-index: 1; }
 
 /* ---------- 区块 ---------- */
 .section { padding: 24px 18px 6px; }
-.sec-title {
-  font-family: var(--font-title); font-size: 21px; margin: 0 0 16px;
-  display: flex; align-items: center; gap: 8px;
-}
-.sec-title svg.wavy { width: 56px; height: 9px; flex: 0 0 auto; }
-.sec-desc { font-size: 12.5px; color: var(--ink-2); margin: -8px 0 14px; line-height: 1.7; }
+.sec-title { font-family: var(--font-title); font-size: 20px; margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
+.sec-title .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--blue); flex: 0 0 auto; }
+.sec-desc { font-size: 12.5px; color: var(--text-2); margin: -6px 0 14px; line-height: 1.7; }
 
-/* ---------- 组件样式（正式版组件皮肤预览） ---------- */
+/* ---------- 组件（无描边·高级感） ---------- */
 .dcard {
-  background: var(--card); border: 2px solid var(--ink); border-radius: 14px;
-  box-shadow: var(--shadow); padding: 14px 15px; margin-bottom: 12px;
+  background: var(--card); border-radius: 18px;
+  box-shadow: var(--shadow); padding: 15px 16px; margin-bottom: 12px;
   animation: rise-in var(--t-slow) var(--ease-out) both;
   animation-delay: calc(var(--i, 0) * 60ms);
 }
 .dbtn {
-  font-family: var(--font-title); font-size: 15px; display: inline-flex;
-  align-items: center; justify-content: center; gap: 6px;
-  background: var(--yellow); color: var(--yellow-ink);
-  border: 2px solid var(--ink); border-radius: 12px; padding: 9px 16px;
-  cursor: pointer; box-shadow: 3px 3px 0 var(--ink); transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+  font-family: var(--font-body); font-weight: 600; font-size: 14px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  background: var(--text); color: var(--bg);
+  border: none; border-radius: 999px; padding: 10px 18px;
+  cursor: pointer; box-shadow: var(--shadow);
+  transition: transform var(--t-fast) var(--ease-out);
 }
-.dbtn:active { transform: scale(.93); box-shadow: 1px 1px 0 var(--ink); }
-.dbtn.plain { background: var(--card); }
-.dbtn.seal { background: var(--seal); color: #FFF8EE; }
+.dbtn:active { transform: scale(.95); }
+.dbtn.plain { background: var(--blue-soft); color: var(--text); }
+.dbtn.pink { background: var(--pink-soft); color: var(--text); }
 .dbtn-row { display: flex; gap: 8px; flex-wrap: wrap; }
 .dbtn-row .dbtn { flex: 1; }
 .sticker {
-  display: inline-block; background: var(--yellow-soft); color: var(--yellow-ink);
-  border: 2px solid var(--ink); border-radius: 8px; font-size: 11px;
-  padding: 2px 8px; transform: rotate(-4deg); font-weight: 600;
+  display: inline-block; background: var(--blue-soft); color: var(--text);
+  border-radius: 999px; font-size: 11px; padding: 3px 10px; font-weight: 600;
 }
-.sticker.blue { background: var(--blue-soft); color: var(--blue-deep); }
-.sticker.coral { background: #FFE0D9; color: var(--seal); }
+.sticker.pink { background: var(--pink-soft); }
+.sticker.sage { background: var(--sage-soft); }
+.sticker.sun { background: var(--sun-soft); }
 .badge-d {
-  display: inline-block; background: var(--card); border: 2px solid var(--ink);
-  border-radius: 8px; font-size: 11px; padding: 2px 8px; white-space: nowrap;
+  display: inline-block; background: var(--sand-soft); border-radius: 8px;
+  font-size: 11px; padding: 2px 9px; white-space: nowrap; color: var(--text);
 }
 
 /* ---------- 色板 ---------- */
 .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.swatch { border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; background: var(--card); }
-.swatch .c { height: 46px; border-bottom: 2px solid var(--ink); }
-.swatch .t { padding: 6px 8px; font-size: 10px; line-height: 1.5; color: var(--ink-2); }
-.swatch .t b { display: block; color: var(--ink); font-size: 11px; }
-.cg-bad { position: relative; }
-.cg-bad::after { content: '✕ 禁用'; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%) rotate(-8deg); color: var(--danger); font-weight: 700; font-size: 13px; background: rgba(255,255,255,.7); padding: 2px 8px; border-radius: 6px; }
+.swatch { background: var(--card); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+.swatch .c { height: 48px; }
+.swatch .t { padding: 7px 9px; font-size: 10px; line-height: 1.5; color: var(--text-2); }
+.swatch .t b { display: block; color: var(--text); font-size: 11px; }
 
 /* ---------- 动效 keyframes ---------- */
 @keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes tab-bounce { 0% { transform: translateY(0) scale(1); } 40% { transform: translateY(-5px) scale(1.18); } 70% { transform: translateY(1px) scale(.96); } 100% { transform: translateY(0) scale(1); } }
-@keyframes sticker-in { 0% { transform: scale(.5) rotate(-8deg); opacity: 0; } 60% { transform: scale(1.08) rotate(3deg); opacity: 1; } 100% { transform: scale(1) rotate(-2deg); } }
-@keyframes check-pop { 0% { transform: scale(.5); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
-@keyframes fab-wiggle { 0%, 88%, 100% { transform: rotate(0); } 90% { transform: rotate(-7deg); } 93% { transform: rotate(6deg); } 96% { transform: rotate(-3deg); } 98% { transform: rotate(1deg); } }
-@keyframes toast-bounce { 0% { opacity: 0; transform: translate(-50%,14px); } 55% { opacity: 1; transform: translate(-50%,-4px); } 100% { opacity: 1; transform: translate(-50%,0); } }
-@keyframes draw-in { from { stroke-dashoffset: 300; } to { stroke-dashoffset: 0; } }
+@keyframes tab-bounce { 0% { transform: translateY(0) scale(1); } 40% { transform: translateY(-2.5px) scale(1.08); } 70% { transform: translateY(.5px) scale(.98); } 100% { transform: translateY(0) scale(1); } }
+@keyframes sticker-in { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes check-pop { 0% { transform: scale(.5); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+@keyframes fab-wiggle { 0%, 88%, 100% { transform: rotate(0); } 90% { transform: rotate(-4deg); } 93% { transform: rotate(3.5deg); } 96% { transform: rotate(-2deg); } 98% { transform: rotate(1deg); } }
+@keyframes toast-bounce { 0% { opacity: 0; transform: translate(-50%,12px); } 55% { opacity: 1; transform: translate(-50%,-2px); } 100% { opacity: 1; transform: translate(-50%,0); } }
 @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-.bob { animation: bob 3s ease-in-out infinite; }
+.bob { animation: bob 3.2s ease-in-out infinite; }
 .tab-bounce-anim { animation: tab-bounce 280ms var(--ease-spring); }
 .check-pop-anim { animation: check-pop var(--t-med) var(--ease-spring); }
 .wiggle-anim { animation: fab-wiggle 3.4s ease-in-out infinite; }
 
 /* ---------- 行程卡 mock ---------- */
-.trip-cover-d { height: 96px; border-radius: 10px; position: relative; overflow: hidden; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; }
-.trip-cover-d .doodle { width: 62px; height: 62px; }
+.trip-cover-d { height: 96px; border-radius: 14px; position: relative; overflow: hidden; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; }
+.trip-cover-d .doodle { width: 64px; height: 64px; }
 .trip-name-d { font-family: var(--font-title); font-size: 17px; margin-bottom: 5px; }
-.trip-meta-d { font-size: 11.5px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 3px 10px; }
-.trip-tags { position: absolute; top: 8px; left: 8px; display: flex; gap: 5px; }
+.trip-meta-d { font-size: 11.5px; color: var(--text-2); display: flex; flex-wrap: wrap; gap: 3px 10px; }
+.trip-tags { position: absolute; top: 9px; left: 10px; display: flex; gap: 5px; }
 
 /* ---------- 天气卡 mock ---------- */
-.weather-d { background: var(--blue-soft); border: 2px solid var(--ink); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
-.weather-d .w-doodle { width: 58px; height: 58px; flex: 0 0 auto; }
-.weather-d .temp { font-family: var(--font-title); font-size: 34px; line-height: 1; }
-.weather-d .txt { font-size: 12px; color: var(--ink-2); }
+.weather-d { background: var(--blue-soft); border-radius: 18px; padding: 13px 15px; margin-bottom: 12px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow); }
+.weather-d .w-doodle { width: 56px; height: 56px; flex: 0 0 auto; }
+.weather-d .temp { font-family: var(--font-title); font-size: 32px; line-height: 1; }
+.weather-d .txt { font-size: 12px; color: var(--text-2); }
 .weather-d .days { display: flex; gap: 4px; margin-left: auto; }
-.weather-d .day { text-align: center; background: rgba(255,255,255,.75); border: 1.5px solid var(--ink); border-radius: 8px; padding: 5px 6px; font-size: 10.5px; }
+.weather-d .day { text-align: center; background: rgba(255,255,255,.8); border-radius: 10px; padding: 5px 6px; font-size: 10.5px; box-shadow: 0 1px 4px rgba(122,108,86,.08); }
 .weather-d .day b { display: block; }
 
 /* ---------- 清单 mock ---------- */
-.check-d { display: flex; align-items: center; gap: 10px; padding: 9px 2px; border-bottom: 1.5px dashed var(--border); cursor: pointer; }
+.check-d { display: flex; align-items: center; gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--bg-deep); cursor: pointer; }
 .check-d:last-child { border-bottom: none; }
-.check-d input { width: 19px; height: 19px; accent-color: var(--yellow-deep); cursor: pointer; }
+.check-d input { width: 19px; height: 19px; accent-color: var(--sage); cursor: pointer; }
 .check-d .t { flex: 1; font-size: 14px; }
-.check-d.done .t { text-decoration: line-through; color: var(--ink-2); }
-.check-d .mark { font-family: var(--font-title); color: var(--seal); font-size: 15px; width: 20px; text-align: center; opacity: 0; transition: opacity .2s; }
+.check-d.done .t { text-decoration: line-through; color: var(--text-2); }
+.check-d .mark { font-family: var(--font-title); color: var(--heart); font-size: 15px; width: 20px; text-align: center; opacity: 0; transition: opacity .2s; }
 .check-d.done .mark { opacity: 1; }
 
 /* ---------- 时间线 mock ---------- */
 .tl-day { display: flex; align-items: baseline; gap: 8px; margin: 14px 4px 6px; }
 .tl-day b { font-family: var(--font-title); font-size: 16px; }
-.tl-day span { font-size: 11px; color: var(--ink-2); }
+.tl-day span { font-size: 11px; color: var(--text-2); }
 .tl-item { display: flex; gap: 10px; margin-bottom: 8px; }
-.tl-time { width: 54px; font-size: 12px; font-weight: 700; color: var(--ink); text-align: right; padding-top: 2px; }
+.tl-time { width: 54px; font-size: 12px; font-weight: 700; color: var(--text); text-align: right; padding-top: 2px; }
 .tl-line { width: 14px; position: relative; flex: 0 0 auto; }
-.tl-line::before { content: ''; position: absolute; left: 6px; top: 6px; bottom: -10px; border-left: 2px dashed var(--border); }
-.tl-line .dot { position: absolute; left: 2px; top: 2px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--ink); background: var(--coral); }
-.tl-line .dot.mint { background: var(--mint); }
-.tl-body { flex: 1; background: var(--card); border: 2px solid var(--ink); border-radius: 10px; padding: 8px 10px; box-shadow: var(--shadow); }
+.tl-line::before { content: ''; position: absolute; left: 6px; top: 8px; bottom: -10px; border-left: 2px dashed var(--sand); }
+.tl-line .dot { position: absolute; left: 2px; top: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
+.tl-line .dot.pink { background: var(--pink); box-shadow: 0 0 0 3px var(--pink-soft); }
+.tl-line .dot.sage { background: var(--sage); box-shadow: 0 0 0 3px var(--sage-soft); }
+.tl-body { flex: 1; background: var(--card); border-radius: 12px; padding: 9px 11px; box-shadow: var(--shadow); }
 .tl-body b { font-size: 13.5px; }
-.tl-body .meta { font-size: 11px; color: var(--ink-2); margin-top: 3px; }
+.tl-body .meta { font-size: 11px; color: var(--text-2); margin-top: 3px; }
 
 /* ---------- 记账 mock ---------- */
 .cat-d { display: flex; align-items: center; gap: 8px; margin: 7px 0; font-size: 12.5px; }
-.cat-d .dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--ink); }
-.cat-d .bar { flex: 1; height: 9px; background: var(--paper-deep); border: 1.5px solid var(--ink); border-radius: 5px; overflow: hidden; }
-.cat-d .bar i { display: block; height: 100%; }
+.cat-d .dot { width: 10px; height: 10px; border-radius: 50%; }
+.cat-d .bar { flex: 1; height: 9px; background: var(--bg-deep); border-radius: 5px; overflow: hidden; }
+.cat-d .bar i { display: block; height: 100%; border-radius: 5px; }
 .cat-d .amt { min-width: 64px; text-align: right; font-weight: 700; }
 
 /* ---------- 备忘录 mock ---------- */
@@ -208,62 +195,64 @@ body {
 .memo-d .ico { width: 40px; height: 40px; flex: 0 0 auto; }
 .memo-d .body { flex: 1; }
 .memo-d .body p { margin: 0 0 4px; font-size: 13px; line-height: 1.6; }
-.memo-d .meta { font-size: 11px; color: var(--ink-2); }
+.memo-d .meta { font-size: 11px; color: var(--text-2); }
 
 /* ---------- 指南 mock ---------- */
 .dest-grid-d { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-.dest-d { text-align: center; background: var(--card); border: 2px solid var(--ink); border-radius: 12px; padding: 9px 4px; font-size: 11px; box-shadow: var(--shadow); }
+.dest-d { text-align: center; background: var(--card); border-radius: 14px; padding: 10px 4px; font-size: 11px; box-shadow: var(--shadow); }
 .dest-d svg { width: 34px; height: 34px; display: block; margin: 0 auto 4px; }
 
 /* ---------- 空状态 ---------- */
 .empty-d { text-align: center; padding: 26px 10px 10px; }
 .empty-d .scene { width: 190px; height: 120px; margin: 0 auto 8px; display: block; }
-.empty-d p { font-size: 13px; color: var(--ink-2); margin: 0; line-height: 1.8; }
+.empty-d p { font-size: 13px; color: var(--text-2); margin: 0; line-height: 1.8; }
 
 /* ---------- FAB ---------- */
 .fab-d {
   position: absolute; right: 20px; bottom: 122px; width: 54px; height: 54px;
-  border-radius: 50%; background: var(--yellow); color: var(--yellow-ink);
-  border: 2.5px solid var(--ink); font-size: 26px; font-family: var(--font-title);
-  box-shadow: 3px 3px 0 var(--ink); cursor: pointer; z-index: 5;
+  border-radius: 50%; background: var(--text); color: var(--bg);
+  border: none; font-size: 26px; font-family: var(--font-title);
+  box-shadow: var(--shadow-lg); cursor: pointer; z-index: 5;
 }
 
 /* ---------- 底部 tab 试玩 ---------- */
 .tabbar-demo {
   position: fixed; left: 50%; transform: translateX(-50%); bottom: 0;
   width: min(430px, 100%); display: flex; z-index: 50;
-  background: var(--card); border-top: 2.5px solid var(--ink);
+  background: rgba(255,254,251,.94); backdrop-filter: blur(10px);
+  border-top: 1px solid var(--bg-deep);
   padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
 }
 .tab-d {
   flex: 1; background: none; border: none; cursor: pointer;
-  display: flex; flex-direction: column; align-items: center; gap: 1px;
-  font-family: var(--font-body); font-size: 11px; color: var(--ink-2);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-family: var(--font-body); font-size: 11px; color: var(--text-2);
   position: relative; padding: 2px 0;
 }
-.tab-d .blob { /* 激活时的贴纸色块 */
-  position: absolute; left: 14%; right: 14%; top: 2px; height: 46px;
-  background: var(--yellow); border: 2px solid var(--ink); border-radius: 12px;
-  opacity: 0; transform: scale(.5) rotate(-8deg); z-index: 0;
+.tab-d .blob {
+  position: absolute; left: 20%; right: 20%; top: 1px; height: 44px;
+  background: var(--blue-soft); border-radius: 16px;
+  opacity: 0; transform: scale(.6); z-index: 0;
 }
-.tab-d.active .blob { animation: sticker-in 300ms var(--ease-spring) forwards; }
-.tab-d svg { width: 30px; height: 30px; position: relative; z-index: 1; }
+.tab-d.active .blob { animation: sticker-in 260ms var(--ease-spring) forwards; }
+.tab-d svg { width: 28px; height: 28px; position: relative; z-index: 1; }
 .tab-d span { position: relative; z-index: 1; }
-.tab-d.active span { color: var(--yellow-ink); font-weight: 700; }
+.tab-d.active span { color: var(--text); font-weight: 700; }
 
 /* ---------- 图标候选 ---------- */
 .icon-picks { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; }
-.pick { flex: 0 0 auto; width: 172px; background: var(--card); border: 2px solid var(--ink); border-radius: 16px; padding: 12px; box-shadow: var(--shadow); }
+.pick { flex: 0 0 auto; width: 172px; background: var(--card); border-radius: 18px; padding: 13px; box-shadow: var(--shadow); }
 .pick svg { width: 128px; height: 128px; display: block; margin: 0 auto 8px; }
 .pick b { font-family: var(--font-title); font-size: 14px; }
-.pick p { font-size: 11px; color: var(--ink-2); margin: 5px 0 9px; line-height: 1.6; }
-.pick.chosen { background: var(--yellow-soft); box-shadow: 3px 3px 0 var(--ink); }
+.pick p { font-size: 11px; color: var(--text-2); margin: 5px 0 9px; line-height: 1.6; }
+.pick.chosen { background: var(--blue-soft); box-shadow: var(--shadow-lg); }
 
 /* ---------- 提示气泡 ---------- */
 #toast-p {
   position: fixed; left: 50%; bottom: 108px; transform: translateX(-50%);
-  background: var(--ink); color: var(--paper); padding: 10px 18px;
+  background: var(--text); color: var(--bg); padding: 10px 18px;
   border-radius: 999px; font-size: 13px; z-index: 90; opacity: 0; pointer-events: none;
+  box-shadow: var(--shadow-lg);
 }
 #toast-p.show { animation: toast-bounce 260ms var(--ease-spring) forwards; }
 </style>
@@ -271,189 +260,197 @@ body {
 <body>
 <div class="phone">
 
-<!-- ============ 隐藏的 SVG 精灵库（原创插画，正式版搬进 js/doodles.js） ============ -->
+<!-- ============ 隐藏的 SVG 精灵库（无描边·柔和高级的扁平插画，原创） ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <!-- 波浪纹（青海波式），用作分隔装饰 -->
+    <!-- 柔波分隔带 -->
     <symbol id="wave-band" viewBox="0 0 240 20">
-      <path d="M0,13 Q10,3 20,13 T40,13 T60,13 T80,13 T100,13 T120,13 T140,13 T160,13 T180,13 T200,13 T220,13 T240,13" fill="none" stroke="var(--yellow-deep)" stroke-width="2.5"/>
-      <path d="M0,18 Q10,8 20,18 T40,18 T60,18 T80,18 T100,18 T120,18 T140,18 T160,18 T180,18 T200,18 T220,18 T240,18" fill="none" stroke="var(--ink)" stroke-width="2.5" opacity=".3"/>
+      <path d="M0,14 Q10,5 20,14 T40,14 T60,14 T80,14 T100,14 T120,14 T140,14 T160,14 T180,14 T200,14 T220,14 T240,14 Z" fill="var(--blue-soft)"/>
+      <path d="M0,18 Q10,9 20,18 T40,18 T60,18 T80,18 T100,18 T120,18 T140,18 T160,18 T180,18 T200,18 T220,18 T240,18 Z" fill="var(--pink-soft)" opacity=".7"/>
     </symbol>
-    <!-- 红色印章落款（楽） -->
-    <symbol id="seal-stamp" viewBox="0 0 60 60">
-      <g transform="rotate(-6 30 30)">
-        <rect x="6" y="6" width="48" height="48" rx="7" fill="var(--seal)"/>
-        <rect x="10" y="10" width="40" height="40" rx="4" fill="none" stroke="#FFF8EE" stroke-width="2" opacity=".7"/>
-        <text x="30" y="41" text-anchor="middle" font-family="var(--font-title)" font-size="28" fill="#FFF8EE">楽</text>
-      </g>
+    <!-- 爱心（LOVE 品牌元素） -->
+    <symbol id="doodle-heart" viewBox="0 0 64 64">
+      <path d="M32,54 C12,40 8,26 16,18 C24,10 32,16 32,24 C32,16 40,10 48,18 C56,26 52,40 32,54 Z" fill="var(--heart)"/>
+      <ellipse cx="24" cy="26" rx="5" ry="3" fill="#FFF" opacity=".35" transform="rotate(-25 24 26)"/>
     </symbol>
-    <!-- 吉祥物：放射线太阳脸 -->
+    <!-- 太阳脸吉祥物（柔光风格） -->
     <symbol id="doodle-sun" viewBox="0 0 64 64">
-      <ellipse cx="42" cy="18" rx="13" ry="8" fill="var(--coral)" opacity=".35" transform="rotate(12 42 18)"/>
-      <circle cx="32" cy="34" r="16" fill="var(--yellow-soft)" stroke="var(--ink)" stroke-width="3"/>
-      <path d="M32,10 L32,4 M32,58 L32,64 M10,34 L4,34 M54,34 L60,34 M17,19 L12,14 M47,19 L52,14 M17,49 L12,54 M47,49 L52,54" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="26.5" cy="32" r="2.3" fill="var(--ink)"/><circle cx="37.5" cy="32" r="2.3" fill="var(--ink)"/>
-      <path d="M27,41 Q32,45 37,41" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="32" cy="34" r="24" fill="var(--sun-soft)" opacity=".55"/>
+      <circle cx="32" cy="34" r="16" fill="var(--sun)"/>
+      <g fill="var(--sun)" opacity=".8">
+        <rect x="29" y="4" width="6" height="10" rx="3"/>
+        <rect x="29" y="54" width="6" height="10" rx="3"/>
+        <rect x="4" y="31" width="10" height="6" rx="3"/>
+        <rect x="50" y="31" width="10" height="6" rx="3"/>
+        <rect x="10" y="14" width="9" height="6" rx="3" transform="rotate(-45 14 17)"/>
+        <rect x="45" y="14" width="9" height="6" rx="3" transform="rotate(45 49 17)"/>
+        <rect x="10" y="48" width="9" height="6" rx="3" transform="rotate(45 14 51)"/>
+        <rect x="45" y="48" width="9" height="6" rx="3" transform="rotate(-45 49 51)"/>
+      </g>
+      <circle cx="27" cy="32" r="2.2" fill="var(--text)" opacity=".75"/>
+      <circle cx="37" cy="32" r="2.2" fill="var(--text)" opacity=".75"/>
+      <path d="M28,40 Q32,43 36,40" fill="none" stroke="var(--text)" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+      <circle cx="22" cy="38" r="3.5" fill="var(--heart)" opacity=".35"/>
+      <circle cx="42" cy="39" r="3.5" fill="var(--heart)" opacity=".35"/>
     </symbol>
     <!-- 小飞机 -->
     <symbol id="doodle-plane" viewBox="0 0 64 64">
-      <ellipse cx="42" cy="18" rx="12" ry="8" fill="var(--sky)" opacity=".4" transform="rotate(10 42 18)"/>
-      <path d="M8,34 Q30,22 54,32 Q32,42 8,34 Z" fill="#fff" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M30,33 Q36,24 47,21 Q46,31 35,36 Z" fill="#fff" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M47,32 L57,37 L56,43 Z" fill="var(--coral)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
-      <circle cx="21" cy="33" r="2.4" fill="var(--ink)"/>
-      <path d="M17,38 Q21,41 25,38" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M3,46 Q9,44 12,46 M5,51 Q10,49 13,51" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" opacity=".4"/>
+      <ellipse cx="32" cy="44" rx="22" ry="6" fill="var(--blue-soft)" opacity=".6"/>
+      <path d="M8,32 Q30,20 54,30 Q32,40 8,32 Z" fill="#FFFFFF"/>
+      <path d="M30,31 Q36,22 47,19 Q46,29 35,34 Z" fill="#FFFFFF"/>
+      <path d="M47,30 L57,35 L56,41 Z" fill="var(--blue)"/>
+      <circle cx="21" cy="31" r="2.2" fill="var(--text)" opacity=".75"/>
+      <path d="M4,44 Q9,42 12,44 M7,48 Q11,46 13,48" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
     </symbol>
-    <!-- 行李箱（带太阳贴纸+波浪贴纸） -->
+    <!-- 行李箱 -->
     <symbol id="doodle-suitcase" viewBox="0 0 64 64">
-      <ellipse cx="45" cy="17" rx="12" ry="8" fill="var(--coral)" opacity=".35" transform="rotate(8 45 17)"/>
-      <rect x="12" y="24" width="40" height="26" rx="7" fill="var(--yellow)" stroke="var(--ink)" stroke-width="3"/>
-      <path d="M22,24 L22,18 Q22,13 32,13 Q42,13 42,18 L42,24" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
-      <path d="M16,31 L48,31 M16,37 L48,37" stroke="var(--ink)" stroke-width="2" opacity=".3"/>
-      <circle cx="24" cy="53" r="3" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/>
-      <circle cx="40" cy="53" r="3" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/>
-      <g transform="rotate(-10 20 31)">
-        <circle cx="20" cy="31" r="4.5" fill="#fff" stroke="var(--ink)" stroke-width="2"/>
-        <path d="M16.5,30 L15,28 M20,26.5 L20,25 M23.5,30 L25,28" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/>
-      </g>
-      <g transform="rotate(6 39 32)">
-        <rect x="33" y="28" width="12" height="8" rx="2" fill="#fff" stroke="var(--ink)" stroke-width="2"/>
-        <path d="M35,32.5 Q37,30.5 39,32.5 Q41,34.5 43,32.5" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
-      </g>
+      <ellipse cx="32" cy="55" rx="20" ry="5" fill="var(--pink-soft)" opacity=".7"/>
+      <rect x="12" y="24" width="40" height="26" rx="9" fill="var(--pink)"/>
+      <path d="M22,24 L22,18 Q22,13 32,13 Q42,13 42,18 L42,24" fill="none" stroke="var(--pink-deep, #C48F8C)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M16,33 L48,33" stroke="#FFF" stroke-width="2.5" opacity=".5"/>
+      <circle cx="24" cy="52" r="3" fill="var(--sand)"/>
+      <circle cx="40" cy="52" r="3" fill="var(--sand)"/>
+      <circle cx="20" cy="30" r="5" fill="var(--sun)" transform="rotate(-10 20 30)"/>
+      <rect x="33" y="27" width="13" height="8" rx="4" fill="var(--blue-soft)" transform="rotate(6 39 31)"/>
     </symbol>
     <!-- 地图图钉 -->
     <symbol id="doodle-pin" viewBox="0 0 64 64">
-      <ellipse cx="43" cy="18" rx="12" ry="8" fill="var(--mint)" opacity=".4" transform="rotate(-10 43 18)"/>
-      <path d="M32,58 Q16,40 19,27 A13,13 0 1 1 45,27 Q48,40 32,58 Z" fill="var(--yellow-soft)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
-      <circle cx="32" cy="27" r="5" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
-      <circle cx="32" cy="27" r="2" fill="var(--ink)"/>
+      <ellipse cx="32" cy="56" rx="14" ry="4" fill="var(--blue-soft)" opacity=".7"/>
+      <path d="M32,54 Q18,40 20,27 A12,12 0 1 1 44,27 Q46,40 32,54 Z" fill="var(--blue)"/>
+      <circle cx="32" cy="27" r="6" fill="#FFF" opacity=".85"/>
+      <circle cx="32" cy="27" r="2.2" fill="var(--blue-deep)"/>
     </symbol>
     <!-- 相机 -->
     <symbol id="doodle-camera" viewBox="0 0 64 64">
-      <ellipse cx="18" cy="20" rx="12" ry="8" fill="var(--coral)" opacity=".35" transform="rotate(-8 18 20)"/>
-      <rect x="11" y="22" width="42" height="28" rx="6" fill="#fff" stroke="var(--ink)" stroke-width="3"/>
-      <rect x="20" y="15" width="12" height="9" rx="2" fill="var(--yellow-soft)" stroke="var(--ink)" stroke-width="2.5"/>
-      <circle cx="32" cy="36" r="10" fill="none" stroke="var(--ink)" stroke-width="3"/>
-      <circle cx="32" cy="36" r="6" fill="var(--sky)" opacity=".5"/>
-      <circle cx="30" cy="34" r="1.9" fill="var(--ink)"/><circle cx="35" cy="34" r="1.9" fill="var(--ink)"/>
-      <path d="M28.5,39.5 Q32,41.5 35.5,39.5" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="32" cy="52" rx="18" ry="4.5" fill="var(--sand-soft)" opacity=".8"/>
+      <rect x="11" y="20" width="42" height="30" rx="8" fill="var(--sand)"/>
+      <rect x="20" y="13" width="12" height="9" rx="3" fill="var(--sun-soft)"/>
+      <circle cx="32" cy="35" r="10" fill="var(--blue)"/>
+      <circle cx="32" cy="35" r="6" fill="var(--blue-soft)"/>
+      <circle cx="30" cy="33" r="2" fill="var(--text)" opacity=".7"/>
+      <circle cx="35" cy="33" r="2" fill="var(--text)" opacity=".7"/>
+      <path d="M28.5,38.5 Q32,40.5 35.5,38.5" fill="none" stroke="var(--text)" stroke-width="1.8" stroke-linecap="round" opacity=".6"/>
+      <circle cx="12" cy="16" r="4" fill="var(--lav)"/>
     </symbol>
     <!-- 铅笔 -->
     <symbol id="doodle-pencil" viewBox="0 0 64 64">
-      <ellipse cx="46" cy="20" rx="11" ry="8" fill="var(--coral)" opacity=".35" transform="rotate(10 46 20)"/>
-      <g transform="rotate(45 32 32)">
-        <rect x="23" y="18" width="8" height="24" fill="var(--yellow)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
-        <rect x="23" y="14" width="8" height="5" rx="2" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/>
-        <path d="M23,42 L27,50 L31,42 Z" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
-        <path d="M27,50 L27,55" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="32" cy="56" rx="16" ry="4" fill="var(--pink-soft)" opacity=".8"/>
+      <g transform="rotate(45 32 30)">
+        <rect x="24" y="10" width="8" height="26" fill="var(--lav)"/>
+        <rect x="24" y="6" width="8" height="5" rx="2.5" fill="var(--pink-soft)"/>
+        <path d="M24,36 L28,44 L32,36 Z" fill="var(--sand)"/>
+        <path d="M28,44 L28,49" stroke="var(--text)" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
       </g>
     </symbol>
     <!-- 摊开的书 -->
     <symbol id="doodle-book" viewBox="0 0 64 64">
-      <ellipse cx="44" cy="20" rx="12" ry="8" fill="var(--sky)" opacity=".4" transform="rotate(8 44 20)"/>
-      <path d="M32,22 Q14,30 9,38 L9,56 Q14,47 32,40 Z" fill="#fff" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M32,22 Q50,30 55,38 L55,56 Q50,47 32,40 Z" fill="var(--paper-deep)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M32,22 L32,40" stroke="var(--ink)" stroke-width="3"/>
-      <path d="M14,46 Q20,44 26,46 M14,51 Q20,49 26,51" stroke="var(--ink)" stroke-width="2" opacity=".4" stroke-linecap="round"/>
-      <path d="M38,46 Q44,44 50,46 M38,51 Q44,49 50,51" stroke="var(--ink)" stroke-width="2" opacity=".4" stroke-linecap="round"/>
+      <ellipse cx="32" cy="52" rx="22" ry="4.5" fill="var(--lav-soft)" opacity=".8"/>
+      <path d="M32,20 Q14,28 9,36 L9,54 Q14,45 32,38 Z" fill="#FFFFFF"/>
+      <path d="M32,20 Q50,28 55,36 L55,54 Q50,45 32,38 Z" fill="var(--lav-soft)"/>
+      <path d="M32,20 L32,38" stroke="var(--lav)" stroke-width="2.5" opacity=".7"/>
+      <path d="M15,44 Q21,42 27,44 M15,49 Q21,47 27,49" stroke="var(--text)" stroke-width="2" stroke-linecap="round" opacity=".3"/>
+      <path d="M37,44 Q43,42 49,44 M37,49 Q43,47 49,49" stroke="var(--text)" stroke-width="2" stroke-linecap="round" opacity=".3"/>
     </symbol>
-    <!-- 零钱包（记账） -->
+    <!-- 零钱包 -->
     <symbol id="doodle-coin" viewBox="0 0 64 64">
-      <ellipse cx="18" cy="22" rx="12" ry="8" fill="var(--yellow)" opacity=".4" transform="rotate(-8 18 22)"/>
-      <circle cx="24" cy="20" r="7" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2.5"/>
-      <text x="24" y="24" text-anchor="middle" font-family="var(--font-body)" font-size="9" font-weight="700" fill="var(--ink)">¥</text>
-      <path d="M20,38 Q32,30 44,38 Q47,54 32,57 Q17,54 20,38 Z" fill="var(--yellow-soft)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M26,34 Q32,28 38,34" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>
-      <circle cx="30" cy="45" r="1.8" fill="var(--ink)"/><circle cx="35" cy="45" r="1.8" fill="var(--ink)"/>
-      <path d="M29,50 Q32,52 35,50" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="32" cy="56" rx="16" ry="4.5" fill="var(--pink-soft)" opacity=".8"/>
+      <circle cx="24" cy="18" r="7.5" fill="var(--sun)"/>
+      <text x="24" y="22" text-anchor="middle" font-family="var(--font-body)" font-size="9" font-weight="700" fill="var(--text)" opacity=".8">¥</text>
+      <path d="M20,38 Q32,30 44,38 Q47,54 32,57 Q17,54 20,38 Z" fill="var(--pink)"/>
+      <path d="M26,34 Q32,28 38,34" fill="none" stroke="var(--text)" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
+      <circle cx="30" cy="46" r="1.8" fill="var(--text)" opacity=".7"/>
+      <circle cx="35" cy="46" r="1.8" fill="var(--text)" opacity=".7"/>
+      <path d="M29,51 Q32,53 35,51" fill="none" stroke="var(--text)" stroke-width="2" stroke-linecap="round" opacity=".5"/>
     </symbol>
     <!-- 太阳云（天气） -->
     <symbol id="doodle-suncloud" viewBox="0 0 64 64">
-      <ellipse cx="20" cy="22" rx="13" ry="9" fill="var(--yellow)" opacity=".4" transform="rotate(-8 20 22)"/>
-      <circle cx="22" cy="24" r="9" fill="var(--yellow)" stroke="var(--ink)" stroke-width="3"/>
-      <path d="M22,10 L22,6 M8,24 L4,24 M36,24 L40,24 M12,14 L9,11 M32,14 L35,11" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="19" cy="23" r="1.6" fill="var(--ink)"/><circle cx="25" cy="23" r="1.6" fill="var(--ink)"/>
-      <path d="M18,27.5 Q22,29.5 26,27.5" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
-      <path d="M26,44 Q26,36 34,35 Q36,28 44,29 Q52,30 52,38 Q58,39 57,46 Q57,52 49,52 L31,52 Q25,52 26,44 Z" fill="#fff" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="22" cy="22" r="17" fill="var(--sun-soft)" opacity=".8"/>
+      <circle cx="22" cy="24" r="9" fill="var(--sun)"/>
+      <g fill="var(--sun)" opacity=".85">
+        <rect x="19.5" y="6" width="5" height="8" rx="2.5"/>
+        <rect x="19.5" y="34" width="5" height="8" rx="2.5"/>
+        <rect x="7" y="21.5" width="8" height="5" rx="2.5"/>
+        <rect x="29" y="21.5" width="8" height="5" rx="2.5"/>
+      </g>
+      <circle cx="19" cy="23" r="1.6" fill="var(--text)" opacity=".7"/>
+      <circle cx="25" cy="23" r="1.6" fill="var(--text)" opacity=".7"/>
+      <path d="M18,27.5 Q22,29.5 26,27.5" fill="none" stroke="var(--text)" stroke-width="1.8" stroke-linecap="round" opacity=".6"/>
+      <path d="M26,44 Q26,35 34,34 Q36,27 44,28 Q53,29 53,38 Q59,39 58,46 Q58,52 50,52 L32,52 Q25,52 26,44 Z" fill="#FFFFFF"/>
+      <path d="M28,52 Q28,47 32,47" fill="none" stroke="var(--blue-soft)" stroke-width="4" stroke-linecap="round" opacity=".8"/>
     </symbol>
     <!-- 机票 -->
     <symbol id="doodle-ticket" viewBox="0 0 64 64">
-      <ellipse cx="46" cy="20" rx="11" ry="8" fill="var(--coral)" opacity=".35" transform="rotate(10 46 20)"/>
-      <rect x="9" y="20" width="46" height="24" rx="3" fill="#fff" stroke="var(--ink)" stroke-width="3"/>
-      <path d="M24,20 L24,44" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 3"/>
-      <circle cx="24" cy="14" r="3" fill="none" stroke="var(--ink)" stroke-width="2"/>
-      <circle cx="24" cy="50" r="3" fill="none" stroke="var(--ink)" stroke-width="2"/>
-      <text x="43" y="37" text-anchor="middle" font-family="var(--font-title)" font-size="17" fill="var(--ink)">楽</text>
-      <path d="M12,41 Q16,38 20,41" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>
-      <path d="M12,45 Q16,42 20,45" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" opacity=".5"/>
+      <ellipse cx="32" cy="52" rx="20" ry="4.5" fill="var(--sage-soft)" opacity=".9"/>
+      <rect x="9" y="20" width="46" height="24" rx="5" fill="#FFFFFF"/>
+      <path d="M24,20 L24,44" stroke="var(--sage)" stroke-width="2" stroke-dasharray="3 3"/>
+      <circle cx="24" cy="14" r="3.5" fill="var(--sage-soft)"/>
+      <circle cx="24" cy="50" r="3.5" fill="var(--sage-soft)"/>
+      <path d="M45,34 C40,28 32,29 28,33 C36,33 40,36 45,34 Z" fill="var(--heart)"/>
+      <path d="M12,41 Q16,38 20,41" stroke="var(--text)" stroke-width="1.8" stroke-linecap="round" opacity=".4"/>
+      <path d="M12,45 Q16,42 20,45" stroke="var(--text)" stroke-width="1.8" stroke-linecap="round" opacity=".25"/>
     </symbol>
     <!-- 便签 -->
     <symbol id="doodle-note" viewBox="0 0 64 64">
-      <ellipse cx="44" cy="20" rx="12" ry="8" fill="var(--mint)" opacity=".4" transform="rotate(8 44 20)"/>
-      <path d="M15,14 L45,14 Q49,14 49,18 L49,34 Q49,38 45,38 L42,38 L39,43 L36,38 L15,38 Q11,38 11,34 L11,18 Q11,14 15,14 Z" fill="var(--yellow-soft)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M21,23 L43,23 M21,30 L43,30" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+      <ellipse cx="32" cy="54" rx="17" ry="4" fill="var(--sun-soft)" opacity=".9"/>
+      <path d="M15,14 L45,14 Q49,14 49,18 L49,34 Q49,38 45,38 L42,38 L39,43 L36,38 L15,38 Q11,38 11,34 L11,18 Q11,14 15,14 Z" fill="var(--sun-soft)"/>
+      <path d="M21,23 L43,23 M21,30 L43,30" stroke="var(--text)" stroke-width="2" stroke-linecap="round" opacity=".35"/>
     </symbol>
     <!-- 清单写字板 -->
     <symbol id="doodle-clipboard" viewBox="0 0 64 64">
-      <ellipse cx="18" cy="20" rx="12" ry="8" fill="var(--mint)" opacity=".4" transform="rotate(-8 18 20)"/>
-      <rect x="15" y="18" width="34" height="38" rx="4" fill="#fff" stroke="var(--ink)" stroke-width="3"/>
-      <rect x="25" y="10" width="14" height="12" rx="3" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2.5"/>
-      <path d="M22,28 L27,33 L34,26 M22,38 L27,43 L34,36" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M22,48 L32,48" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" opacity=".4"/>
+      <ellipse cx="32" cy="56" rx="16" ry="4" fill="var(--sage-soft)" opacity=".9"/>
+      <rect x="15" y="18" width="34" height="38" rx="6" fill="#FFFFFF"/>
+      <rect x="25" y="10" width="14" height="12" rx="4" fill="var(--sage)"/>
+      <path d="M22,28 L27,33 L34,26 M22,38 L27,43 L34,36" fill="none" stroke="var(--sage)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M22,48 L32,48" stroke="var(--sage)" stroke-width="3" stroke-linecap="round" opacity=".5"/>
     </symbol>
   </defs>
 </svg>
 
 <!-- ============ 1. 封面 ============ -->
 <div class="cover">
+  <div class="halo"></div>
   <div class="mascot bob"><svg viewBox="0 0 64 64"><use href="#doodle-sun" xlink:href="#doodle-sun"></use></svg></div>
-  <div class="seal"><svg viewBox="0 0 60 60"><use href="#seal-stamp" xlink:href="#seal-stamp"></use></svg></div>
-  <div class="wordmark">
-    <div class="blob"></div>
-    <h1>楽Travel</h1>
-  </div>
-  <div class="sub">手绘旅行手帐 · 界面视觉预览</div>
+  <h1>LOVE <span class="heart">♥</span> TRAVEL</h1>
+  <div class="sub">莫兰迪低饱和 · 高级感旅行手帐 · 界面视觉预览</div>
   <div class="note">
     📌 这是<b>预览页</b>，正式应用还没有改。<br>
-    请重点体验：配色、字体、插画、底部导航的手感，<br>
-    最后在「图标方案」选一个你喜欢的，或提出修改意见。
+    按你的反馈改版：莫兰迪配色、去描边、柔和插画、小弹跳。<br>
+    请重点看配色感觉和图标候选，提意见我继续调。
   </div>
-  <svg class="wave-row"><use href="#wave-band" xlink:href="#wave-band"></use></svg>
 </div>
 
 <!-- ============ 2. 设计令牌 ============ -->
 <div class="section">
-  <h2 class="sec-title">🎨 设计令牌<svg class="wavy" viewBox="0 0 60 9"><path d="M0,7 Q7,2 14,7 T28,7 T42,7 T56,7" fill="none" stroke="#33302B" stroke-width="2" stroke-linecap="round"/></svg></h2>
-  <p class="sec-desc">奶油米黄纸底 + 墨水黑 + 奶油黄主色 + 保留的淡蓝 + 马克笔点缀色。铁律：<b>黄底永远配深黄字，不用白字</b>。</p>
+  <h2 class="sec-title"><span class="dot"></span>设计令牌</h2>
+  <p class="sec-desc">莫兰迪低饱和配色：雾蓝 / 灰粉 / 鼠尾草绿 / 灰紫 / 暖沙 / 灰黄，全部柔和不刺眼，无描边，靠色块和柔和阴影分层。</p>
   <div class="swatches">
-    <div class="swatch"><div class="c" style="background:var(--paper)"></div><div class="t"><b>纸张米黄</b>#FBF5E6 · 页面背景</div></div>
-    <div class="swatch"><div class="c" style="background:var(--card)"></div><div class="t"><b>米白纸卡</b>#FFFCF2 · 卡片</div></div>
-    <div class="swatch"><div class="c" style="background:var(--ink)"></div><div class="t"><b>墨水黑</b>#33302B · 正文+描边</div></div>
-    <div class="swatch"><div class="c" style="background:var(--yellow)"></div><div class="t"><b>奶油黄</b>#FFD166 · 主色</div></div>
-    <div class="swatch"><div class="c" style="background:var(--yellow);color:var(--yellow-ink);display:flex;align-items:center;justify-content:center;font-weight:700">黄底深黄字</div><div class="t"><b>黄底配深黄字</b>#5F4300 ✓ 正确</div></div>
-    <div class="swatch cg-bad"><div class="c" style="background:var(--yellow);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">黄底白字</div><div class="t"><b>黄底配白字</b>对比不足 ✕ 禁用</div></div>
-    <div class="swatch"><div class="c" style="background:var(--blue)"></div><div class="t"><b>保留的蓝</b>#5B9BD5 · 天气/链接</div></div>
-    <div class="swatch"><div class="c" style="background:var(--coral)"></div><div class="t"><b>马克笔珊瑚</b>#FF7E67 · 点缀</div></div>
-    <div class="swatch"><div class="c" style="background:var(--mint)"></div><div class="t"><b>马克笔薄荷</b>#6FD6AE · 点缀</div></div>
-    <div class="swatch"><div class="c" style="background:var(--sky)"></div><div class="t"><b>马克笔天蓝</b>#7FC4EF · 点缀</div></div>
-    <div class="swatch"><div class="c" style="background:var(--seal)"></div><div class="t"><b>印章红</b>#C94F3D · 落款印章</div></div>
-    <div class="swatch"><div class="c" style="background:var(--yellow-soft)"></div><div class="t"><b>浅黄底</b>#FFE9B8 · 徽章底</div></div>
+    <div class="swatch"><div class="c" style="background:var(--bg)"></div><div class="t"><b>奶油白</b>#F7F3EC · 页面底</div></div>
+    <div class="swatch"><div class="c" style="background:var(--card)"></div><div class="t"><b>暖白卡</b>#FFFEFB · 卡片</div></div>
+    <div class="swatch"><div class="c" style="background:var(--text)"></div><div class="t"><b>深暖灰</b>#4A4742 · 正文</div></div>
+    <div class="swatch"><div class="c" style="background:var(--blue)"></div><div class="t"><b>雾蓝</b>#A6B8C6 · 主色</div></div>
+    <div class="swatch"><div class="c" style="background:var(--pink)"></div><div class="t"><b>灰粉</b>#D9A8A5 · 点缀</div></div>
+    <div class="swatch"><div class="c" style="background:var(--sage)"></div><div class="t"><b>鼠尾草绿</b>#B5C4B1</div></div>
+    <div class="swatch"><div class="c" style="background:var(--lav)"></div><div class="t"><b>灰紫</b>#B7A8C0</div></div>
+    <div class="swatch"><div class="c" style="background:var(--sand)"></div><div class="t"><b>暖沙</b>#D6C7B0</div></div>
+    <div class="swatch"><div class="c" style="background:var(--sun)"></div><div class="t"><b>灰黄</b>#E3C88F</div></div>
+    <div class="swatch"><div class="c" style="background:var(--heart)"></div><div class="t"><b>爱心玫瑰</b>#C97F7B</div></div>
+    <div class="swatch"><div class="c" style="background:var(--blue-soft)"></div><div class="t"><b>雾蓝浅</b>#E3EAEF · 底</div></div>
+    <div class="swatch"><div class="c" style="background:var(--pink-soft)"></div><div class="t"><b>灰粉浅</b>#F3E4E1 · 底</div></div>
   </div>
   <div class="dcard" style="margin-top:14px">
     <div style="font-family:var(--font-title);font-size:22px;margin-bottom:6px">标题字体：站酷快乐体</div>
-    <div style="font-family:var(--font-title);font-size:17px;color:var(--ink-2);margin-bottom:10px">楽Travel · 東京の旅 · 12345</div>
+    <div style="font-family:var(--font-title);font-size:17px;color:var(--text-2);margin-bottom:10px">LOVE TRAVEL · 東京の旅 · 12345</div>
     <div style="font-size:13px">正文：系统字体（清晰易读）。</div>
-    <div style="font-size:11px;color:var(--ink-2);margin-top:4px">生僻字演示：鷗鹭鳶（子集外字符自动回退系统字体，混排不影响阅读）</div>
+    <div style="font-size:11px;color:var(--text-2);margin-top:4px">生僻字演示：鷗鹭鳶（子集外字符自动回退系统字体）</div>
   </div>
   <div class="dcard">
-    <div style="font-family:var(--font-title);font-size:16px;margin-bottom:10px">▶ 动效试玩</div>
+    <div style="font-family:var(--font-title);font-size:16px;margin-bottom:10px">▶ 动效试玩（弹跳已调小）</div>
     <div class="dbtn-row" style="margin-bottom:8px">
       <button class="dbtn" id="replayBtn">重播卡片入场</button>
       <button class="dbtn plain" id="squishBtn">按住我试试</button>
     </div>
     <div class="dbtn-row">
-      <button class="dbtn seal" id="wiggleFabBtn">FAB招手</button>
+      <button class="dbtn pink" id="wiggleFabBtn">FAB招手</button>
       <button class="dbtn plain" id="toastBtn">弹出提示</button>
     </div>
   </div>
@@ -461,27 +458,27 @@ body {
 
 <!-- ============ 3. 行程列表 mock ============ -->
 <div class="section">
-  <h2 class="sec-title">✈️ 行程列表<svg class="wavy" viewBox="0 0 60 9"><path d="M0,7 Q7,2 14,7 T28,7 T42,7 T56,7" fill="none" stroke="#33302B" stroke-width="2" stroke-linecap="round"/></svg></h2>
-  <p class="sec-desc">卡片换米白纸卡+墨线描边+暖投影；封面用马克笔色块+涂鸦插画；贴纸徽章标注状态。</p>
+  <h2 class="sec-title"><span class="dot"></span>行程列表</h2>
+  <p class="sec-desc">暖白卡片+柔和阴影，封面用低饱和色块+扁平插画，无描边。</p>
   <div id="cardList">
     <div class="dcard" style="--i:0">
       <div class="trip-cover-d" style="background:var(--blue-soft)">
-        <div class="trip-tags"><span class="sticker">进行中</span><span class="sticker blue">✈️ 大阪</span></div>
+        <div class="trip-tags"><span class="sticker">进行中</span><span class="sticker pink">✈️ 大阪</span></div>
         <div class="doodle bob"><svg viewBox="0 0 64 64"><use href="#doodle-plane" xlink:href="#doodle-plane"></use></svg></div>
       </div>
       <div class="trip-name-d">东京5日游</div>
       <div class="trip-meta-d"><span>📍 东京</span><span>2026-09-05 ~ 09-09</span><span>5天</span><span>12条安排</span><span>花费 ¥3248</span></div>
     </div>
     <div class="dcard" style="--i:1">
-      <div class="trip-cover-d" style="background:var(--yellow-soft)">
-        <div class="trip-tags"><span class="sticker coral">待出发</span></div>
+      <div class="trip-cover-d" style="background:var(--pink-soft)">
+        <div class="trip-tags"><span class="sticker sage">待出发</span></div>
         <div class="doodle bob"><svg viewBox="0 0 64 64"><use href="#doodle-suitcase" xlink:href="#doodle-suitcase"></use></svg></div>
       </div>
       <div class="trip-name-d">京都3日游</div>
       <div class="trip-meta-d"><span>📍 京都</span><span>2026-11-02 ~ 11-04</span><span>3天</span><span>6条安排</span></div>
     </div>
     <div class="dcard" style="--i:2">
-      <div class="trip-cover-d" style="background:var(--mint)" >
+      <div class="trip-cover-d" style="background:var(--sage-soft)">
         <div class="doodle bob"><svg viewBox="0 0 64 64"><use href="#doodle-suncloud" xlink:href="#doodle-suncloud"></use></svg></div>
       </div>
       <div class="trip-name-d">海南5天4晚</div>
@@ -490,13 +487,13 @@ body {
   </div>
   <div class="empty-d" id="emptyState" style="display:none">
     <svg class="scene" viewBox="0 0 190 120">
-      <ellipse cx="150" cy="26" rx="30" ry="18" fill="var(--coral)" opacity=".3" transform="rotate(10 150 26)"/>
+      <circle cx="150" cy="26" r="34" fill="var(--pink-soft)" opacity=".7"/>
       <g transform="translate(24,8) scale(1.5)"><use href="#doodle-sun" xlink:href="#doodle-sun"></use></g>
       <g transform="translate(105,42) scale(1.1)"><use href="#doodle-suitcase" xlink:href="#doodle-suitcase"></use></g>
-      <g transform="translate(52,40)">
-        <rect x="0" y="0" width="46" height="26" rx="10" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/>
-        <path d="M8,20 L15,8 L24,20 Z" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
-        <text x="33" y="18" text-anchor="middle" font-family="var(--font-title)" font-size="15" fill="var(--ink)">?</text>
+      <g transform="translate(50,40)">
+        <rect x="0" y="0" width="48" height="28" rx="14" fill="#FFFFFF" opacity=".95"/>
+        <path d="M9,21 L16,9 L25,21 Z" fill="none" stroke="var(--text)" stroke-width="2.5" stroke-linejoin="round" opacity=".7"/>
+        <text x="35" y="19" text-anchor="middle" font-family="var(--font-title)" font-size="15" fill="var(--text)" opacity=".8">?</text>
       </g>
     </svg>
     <p>还没有行程<br>点右下角 ＋ 创建第一个吧</p>
@@ -509,13 +506,13 @@ body {
 
 <!-- ============ 4. 行程详情 mock ============ -->
 <div class="section">
-  <h2 class="sec-title">🗺 行程详情<svg class="wavy" viewBox="0 0 60 9"><path d="M0,7 Q7,2 14,7 T28,7 T42,7 T56,7" fill="none" stroke="#33302B" stroke-width="2" stroke-linecap="round"/></svg></h2>
+  <h2 class="sec-title"><span class="dot"></span>行程详情</h2>
   <div class="dcard" style="--i:0">
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
       <div style="font-family:var(--font-title);font-size:19px;flex:1">东京5日游</div>
       <span class="badge-d">📍 东京</span>
     </div>
-    <div style="font-size:12px;color:var(--ink-2);margin-bottom:12px">2026-09-05 ~ 09-09 · 5天 · 12条安排</div>
+    <div style="font-size:12px;color:var(--text-2);margin-bottom:12px">2026-09-05 ~ 09-09 · 5天 · 12条安排</div>
     <div class="dbtn-row">
       <button class="dbtn">📤 分享行程</button>
       <button class="dbtn plain">✏️ 编辑</button>
@@ -537,13 +534,13 @@ body {
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
       <svg width="30" height="30" viewBox="0 0 64 64"><use href="#doodle-clipboard" xlink:href="#doodle-clipboard"></use></svg>
       <div style="font-family:var(--font-title);font-size:16px;flex:1">🧳 行前清单</div>
-      <span style="font-size:12px;color:var(--ink-2)" id="checkCount">2/4</span>
+      <span style="font-size:12px;color:var(--text-2)" id="checkCount">2/4</span>
     </div>
-    <label class="check-d done"><input type="checkbox" checked><span class="t">护照、签证（打印备用）</span><span class="mark">✓</span></label>
-    <label class="check-d done"><input type="checkbox" checked><span class="t">转换插头、充电宝</span><span class="mark">✓</span></label>
-    <label class="check-d"><input type="checkbox"><span class="t">西瓜卡、现金</span><span class="mark">✓</span></label>
-    <label class="check-d"><input type="checkbox"><span class="t">常用药品、雨伞</span><span class="mark">✓</span></label>
-    <div style="font-size:11.5px;color:var(--ink-2);margin-top:8px">👆 点上面的勾试试——打勾会有「啵」的弹出动画</div>
+    <label class="check-d done"><input type="checkbox" checked><span class="t">护照、签证（打印备用）</span><span class="mark">♥</span></label>
+    <label class="check-d done"><input type="checkbox" checked><span class="t">转换插头、充电宝</span><span class="mark">♥</span></label>
+    <label class="check-d"><input type="checkbox"><span class="t">西瓜卡、现金</span><span class="mark">♥</span></label>
+    <label class="check-d"><input type="checkbox"><span class="t">常用药品、雨伞</span><span class="mark">♥</span></label>
+    <div style="font-size:11.5px;color:var(--text-2);margin-top:8px">👆 点上面的勾试试——打勾会有轻柔的弹出动画</div>
   </div>
   <div class="tl-day"><b>9月5日</b><span>周六 · Day 1</span></div>
   <div class="tl-item">
@@ -553,39 +550,39 @@ body {
   </div>
   <div class="tl-item">
     <div class="tl-time">13:00</div>
-    <div class="tl-line"><span class="dot mint"></span></div>
+    <div class="tl-line"><span class="dot pink"></span></div>
     <div class="tl-body"><b>上野公园</b><div class="meta"><span class="badge-d">🚶 步行</span> 美术馆、不忍池</div></div>
   </div>
   <div class="tl-day"><b>9月6日</b><span>周日 · Day 2</span></div>
   <div class="tl-item">
     <div class="tl-time">08:00</div>
-    <div class="tl-line"><span class="dot"></span></div>
+    <div class="tl-line"><span class="dot sage"></span></div>
     <div class="tl-body"><b>富士山一日游</b><div class="meta"><span class="badge-d">🚌 巴士</span> 五合目、河口湖</div></div>
   </div>
 </div>
 
 <!-- ============ 5. 记账 mock ============ -->
 <div class="section">
-  <h2 class="sec-title">💰 记账汇总<svg class="wavy" viewBox="0 0 60 9"><path d="M0,7 Q7,2 14,7 T28,7 T42,7 T56,7" fill="none" stroke="#33302B" stroke-width="2" stroke-linecap="round"/></svg></h2>
+  <h2 class="sec-title"><span class="dot"></span>记账汇总</h2>
   <div class="dcard" style="--i:0">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
       <svg width="44" height="44" viewBox="0 0 64 64" class="bob"><use href="#doodle-coin" xlink:href="#doodle-coin"></use></svg>
       <div>
         <div style="font-family:var(--font-title);font-size:26px">¥3248</div>
-        <div style="font-size:11.5px;color:var(--ink-2)">总花费 · 5天 · 人均 ¥1624</div>
+        <div style="font-size:11.5px;color:var(--text-2)">总花费 · 5天 · 人均 ¥1624</div>
       </div>
     </div>
     <div class="cat-d"><span class="dot" style="background:var(--blue)"></span>交通<span class="bar"><i style="width:59%;background:var(--blue)"></i></span><span class="amt">¥820</span></div>
-    <div class="cat-d"><span class="dot" style="background:#9B7EDE"></span>住宿<span class="bar"><i style="width:100%;background:#9B7EDE"></i></span><span class="amt">¥1400</span></div>
-    <div class="cat-d"><span class="dot" style="background:var(--coral)"></span>餐饮<span class="bar"><i style="width:45%;background:var(--coral)"></i></span><span class="amt">¥628</span></div>
-    <div class="cat-d"><span class="dot" style="background:var(--mint)"></span>门票<span class="bar"><i style="width:17%;background:var(--mint)"></i></span><span class="amt">¥240</span></div>
-    <div class="cat-d"><span class="dot" style="background:#E87A9A"></span>购物<span class="bar"><i style="width:11%;background:#E87A9A"></i></span><span class="amt">¥160</span></div>
+    <div class="cat-d"><span class="dot" style="background:var(--lav)"></span>住宿<span class="bar"><i style="width:100%;background:var(--lav)"></i></span><span class="amt">¥1400</span></div>
+    <div class="cat-d"><span class="dot" style="background:var(--pink)"></span>餐饮<span class="bar"><i style="width:45%;background:var(--pink)"></i></span><span class="amt">¥628</span></div>
+    <div class="cat-d"><span class="dot" style="background:var(--sage)"></span>门票<span class="bar"><i style="width:17%;background:var(--sage)"></i></span><span class="amt">¥240</span></div>
+    <div class="cat-d"><span class="dot" style="background:var(--sun)"></span>购物<span class="bar"><i style="width:11%;background:var(--sun)"></i></span><span class="amt">¥160</span></div>
   </div>
 </div>
 
 <!-- ============ 6. 备忘录 + 指南 mock ============ -->
 <div class="section">
-  <h2 class="sec-title">📝 备忘录 / 📖 指南<svg class="wavy" viewBox="0 0 60 9"><path d="M0,7 Q7,2 14,7 T28,7 T42,7 T56,7" fill="none" stroke="#33302B" stroke-width="2" stroke-linecap="round"/></svg></h2>
+  <h2 class="sec-title"><span class="dot"></span>备忘录 / 指南</h2>
   <div class="dcard memo-d" style="--i:0">
     <div class="ico"><svg viewBox="0 0 64 64"><use href="#doodle-note" xlink:href="#doodle-note"></use></svg></div>
     <div class="body"><p>酒店：ホテルリブマックス浅草 〒111-0032 東京都台東区浅草2丁目…</p><div class="meta">8月22日 21:14 · 📷 2张</div></div>
@@ -603,67 +600,51 @@ body {
   </div>
 </div>
 
-<!-- ============ 7. 图标方案（3个候选） ============ -->
+<!-- ============ 7. 图标方案（文字标，3个候选） ============ -->
 <div class="section">
-  <h2 class="sec-title">🖼 图标方案（选一个）<svg class="wavy" viewBox="0 0 60 9"><path d="M0,7 Q7,2 14,7 T28,7 T42,7 T56,7" fill="none" stroke="#33302B" stroke-width="2" stroke-linecap="round"/></svg></h2>
-  <p class="sec-desc">候选都刻意保持简单几何（色块+描边+楽字），保证能 1:1 做成真正的 App 图标。点「我选这个」记录偏好。</p>
+  <h2 class="sec-title"><span class="dot"></span>图标方案（选一个）</h2>
+  <p class="sec-desc">LOVE TRAVEL 文字标候选。文字图标最容易做成真正的 App 图标（清晰、缩放不糊）。点「我选这个」记录偏好。</p>
   <div class="icon-picks">
     <div class="pick" id="pickA">
-      <!-- 候选A：行李箱贴纸 -->
+      <!-- 候选A：雾蓝文字标 -->
       <svg viewBox="0 0 128 128">
-        <g transform="rotate(-3 64 64)">
-          <ellipse cx="98" cy="30" rx="22" ry="14" fill="#FF7E67" opacity=".45"/>
-          <rect x="10" y="10" width="108" height="108" rx="24" fill="#FFD166" stroke="#33302B" stroke-width="4"/>
-          <rect x="16" y="16" width="96" height="96" rx="18" fill="none" stroke="#33302B" stroke-width="2" opacity=".35"/>
-          <text x="64" y="50" text-anchor="middle" font-family="'ZCOOL KuaiLe','Microsoft YaHei',sans-serif" font-size="38" fill="#33302B">楽</text>
-          <g transform="translate(34,62) scale(1.55)">
-            <rect x="12" y="24" width="40" height="26" rx="7" fill="#FFFCF2" stroke="#33302B" stroke-width="3"/>
-            <path d="M22,24 L22,18 Q22,13 32,13 Q42,13 42,18 L42,24" fill="none" stroke="#33302B" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="24" cy="53" r="3" fill="#fff" stroke="#33302B" stroke-width="2.5"/>
-            <circle cx="40" cy="53" r="3" fill="#fff" stroke="#33302B" stroke-width="2.5"/>
-            <circle cx="20" cy="30" r="4" fill="#fff" stroke="#33302B" stroke-width="2" transform="rotate(-10 20 30)"/>
-          </g>
-        </g>
+        <rect x="8" y="8" width="112" height="112" rx="26" fill="#A6B8C6"/>
+        <circle cx="92" cy="34" r="26" fill="#FFFFFF" opacity=".18"/>
+        <circle cx="30" cy="104" r="20" fill="#FFFFFF" opacity=".12"/>
+        <text x="64" y="57" text-anchor="middle" font-family="'ZCOOL KuaiLe','Microsoft YaHei',sans-serif" font-size="30" fill="#FFFFFF">LOVE</text>
+        <text x="64" y="86" text-anchor="middle" font-family="'ZCOOL KuaiLe','Microsoft YaHei',sans-serif" font-size="19" fill="#FFFFFF" letter-spacing="3">TRAVEL</text>
+        <path d="M54,20 C50,14 44,12 40,14 C36,16 36,21 40,23 C44,25 50,22 54,20 Z" fill="#FFFFFF" opacity=".8"/>
       </svg>
-      <b>A · 行李箱贴纸</b>
-      <p>米黄贴纸底 + 大字「楽」+ 白色行李箱，最贴合「楽+插画」的方向</p>
+      <b>A · 雾蓝文字标</b>
+      <p>雾蓝圆角底 + 白色 LOVE TRAVEL + 小纸飞机角标，主色方案</p>
       <button class="dbtn" data-pick="A">我选这个</button>
     </div>
     <div class="pick" id="pickB">
-      <!-- 候选B：登机牌 -->
+      <!-- 候选B：奶油白文字标 -->
       <svg viewBox="0 0 128 128">
-        <g transform="rotate(2 64 64)">
-          <ellipse cx="98" cy="26" rx="22" ry="14" fill="#7FC4EF" opacity=".45"/>
-          <rect x="12" y="24" width="104" height="76" rx="8" fill="#FFFCF2" stroke="#33302B" stroke-width="4"/>
-          <path d="M44,24 L44,100" stroke="#33302B" stroke-width="3" stroke-dasharray="6 6"/>
-          <circle cx="44" cy="14" r="5" fill="none" stroke="#33302B" stroke-width="3"/>
-          <circle cx="44" cy="114" r="5" fill="none" stroke="#33302B" stroke-width="3"/>
-          <text x="76" y="74" text-anchor="middle" font-family="'ZCOOL KuaiLe','Microsoft YaHei',sans-serif" font-size="44" fill="#33302B">楽</text>
-          <path d="M16,38 Q30,32 44,38" fill="none" stroke="#33302B" stroke-width="3" stroke-linecap="round" opacity=".5"/>
-          <g transform="translate(92,34)"><use href="#doodle-plane" xlink:href="#doodle-plane" transform="scale(.55)"></use></g>
-        </g>
+        <rect x="8" y="8" width="112" height="112" rx="26" fill="#F7F3EC"/>
+        <circle cx="28" cy="30" r="22" fill="#F3E4E1"/>
+        <path d="M64,26 C60,20 54,18 50,20 C46,22 46,27 50,29 C54,31 60,28 64,26 Z" fill="#A6B8C6"/>
+        <text x="64" y="62" text-anchor="middle" font-family="'ZCOOL KuaiLe','Microsoft YaHei',sans-serif" font-size="26" fill="#4A4742">LOVE</text>
+        <path d="M24,71 C24,69 25,68 27,68 L47,68 C49,68 50,69 50,71 C50,73 49,74 47,74 L27,74 C25,74 24,73 24,71 Z M78,71 C78,69 79,68 81,68 L101,68 C103,68 104,69 104,71 C104,73 103,74 101,74 L81,74 C79,74 78,73 78,71 Z M51,71 C51,69 52,68 54,68 L74,68 C76,68 77,69 77,71 C77,73 76,74 74,74 L54,74 C52,74 51,73 51,71 Z" fill="#C97F7B"/>
+        <text x="64" y="96" text-anchor="middle" font-family="'ZCOOL KuaiLe','Microsoft YaHei',sans-serif" font-size="17" fill="#96907F" letter-spacing="4">TRAVEL</text>
       </svg>
-      <b>B · 登机牌</b>
-      <p>机票票根+齿孔+大字「楽」+小飞机，旅行感最强</p>
+      <b>B · 奶油白文字标</b>
+      <p>暖白底 + 深灰字 + 爱心替代 O + 雾蓝小飞机，最温柔</p>
       <button class="dbtn" data-pick="B">我选这个</button>
     </div>
     <div class="pick" id="pickC">
-      <!-- 候选C：蓝天纸飞机 -->
+      <!-- 候选C：灰粉文字标 -->
       <svg viewBox="0 0 128 128">
-        <g transform="rotate(-2 64 64)">
-          <rect x="10" y="10" width="108" height="108" rx="24" fill="#7FC4EF" stroke="#33302B" stroke-width="4"/>
-          <circle cx="30" cy="30" r="13" fill="#FFD166" stroke="#33302B" stroke-width="3"/>
-          <path d="M52,108 Q64,96 76,108" fill="none" stroke="#33302B" stroke-width="3" opacity=".5"/>
-          <g transform="translate(42,40) scale(1.7)">
-            <path d="M8,34 Q30,22 54,32 Q32,42 8,34 Z" fill="#FFFCF2" stroke="#33302B" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M30,33 Q36,24 47,21 Q46,31 35,36 Z" fill="#FFFCF2" stroke="#33302B" stroke-width="3" stroke-linejoin="round"/>
-            <circle cx="21" cy="33" r="2.4" fill="#33302B"/>
-            <text x="30" y="37" text-anchor="middle" font-family="'ZCOOL KuaiLe','Microsoft YaHei',sans-serif" font-size="9" fill="#C94F3D" font-weight="700">楽</text>
-          </g>
-        </g>
+        <rect x="8" y="8" width="112" height="112" rx="26" fill="#D9A8A5"/>
+        <circle cx="96" cy="96" r="30" fill="#FFFFFF" opacity=".16"/>
+        <circle cx="30" cy="32" r="18" fill="#FFFFFF" opacity=".14"/>
+        <text x="64" y="60" text-anchor="middle" font-family="'ZCOOL KuaiLe','Microsoft YaHei',sans-serif" font-size="26" fill="#FFFFFF">LOVE</text>
+        <text x="64" y="88" text-anchor="middle" font-family="'ZCOOL KuaiLe','Microsoft YaHei',sans-serif" font-size="17" fill="#FFFFFF" letter-spacing="4">TRAVEL</text>
+        <path d="M54,26 C51,21 46,19 43,21 C40,23 40,27 43,29 C46,31 51,28 54,26 Z" fill="#FFFFFF" opacity=".85"/>
       </svg>
-      <b>C · 蓝天纸飞机</b>
-      <p>天蓝马克笔底 + 白纸飞机 + 机翼上的「楽」+ 太阳角标，清爽</p>
+      <b>C · 灰粉文字标</b>
+      <p>灰粉底 + 白字 + 小纸飞机，温柔甜美</p>
       <button class="dbtn" data-pick="C">我选这个</button>
     </div>
   </div>
@@ -671,18 +652,18 @@ body {
 
 <!-- ============ 8. 下一步预告 ============ -->
 <div class="section" style="padding-bottom:16px">
-  <h2 class="sec-title">📋 你确认后会发生什么<svg class="wavy" viewBox="0 0 60 9"><path d="M0,7 Q7,2 14,7 T28,7 T42,7 T56,7" fill="none" stroke="#33302B" stroke-width="2" stroke-linecap="round"/></svg></h2>
+  <h2 class="sec-title"><span class="dot"></span>你确认后会发生什么</h2>
   <div class="dcard" style="--i:0">
     <div style="font-size:13px;line-height:2">
-      ① 正式应用整体换皮：这套配色/字体/插画/动效全部落地<br>
-      ② 应用改名「楽Travel」，生成你选定的新图标<br>
-      ③ 底部导航换成会互动的涂鸦图标 tab<br>
+      ① 正式应用整体换皮：这套莫兰迪配色/插画/动效全部落地<br>
+      ② 应用改名「LOVE TRAVEL」，生成你选定的文字标图标<br>
+      ③ 底部导航换成柔和插画图标 tab（小弹跳）<br>
       ④ 部署上线，你的数据不受影响
     </div>
   </div>
-  <div class="note" style="font-size:12px;color:var(--ink-2);background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:10px 12px;line-height:1.7">
-    ✅ 满意的话回复我：<b>色板/字体/手感 OK + 图标选 A/B/C</b><br>
-    🔧 不满意的地方直接说，我改完这版预览页再给你看
+  <div class="note" style="font-size:12px;color:var(--text-2);background:var(--card);border-radius:16px;padding:12px 14px;line-height:1.8;box-shadow:var(--shadow)">
+    ✅ 满意的话回复我：<b>配色/插画 OK + 图标选 A/B/C</b><br>
+    🔧 不满意的地方直接说（比如"雾蓝再灰一点""爱心再小一点"），我改完再给你看
   </div>
 </div>
 
@@ -710,16 +691,14 @@ body {
 <div id="toast-p"></div>
 
 <script>
-/* ============ 预览页演示脚本（纯原生，正式版互动逻辑与之一致） ============ */
+/* ============ 预览页演示脚本（纯原生） ============ */
 (function () {
   // 重播动画的惯用法：移除class → 强制回流 → 加回class
   function replay(el, cls) {
     el.classList.remove(cls);
-    void el.offsetWidth; // 强制浏览器重新计算，才能重播动画
+    void el.offsetWidth;
     el.classList.add(cls);
   }
-
-  // 轻提示
   function toast(msg) {
     const el = document.getElementById('toast-p');
     el.textContent = msg;
@@ -730,7 +709,7 @@ body {
     el._t = setTimeout(() => el.classList.remove('show'), 2200);
   }
 
-  // 动效试玩按钮：重播卡片入场（先关动画 → 强制回流 → 恢复）
+  // 重播卡片入场（先关动画 → 强制回流 → 恢复）
   document.getElementById('replayBtn').addEventListener('click', () => {
     const cards = document.querySelectorAll('#cardList .dcard');
     cards.forEach(c => { c.style.animation = 'none'; });
@@ -767,19 +746,17 @@ body {
     cb.addEventListener('change', () => {
       const row = cb.closest('.check-d');
       row.classList.toggle('done', cb.checked);
-      const mark = row.querySelector('.mark');
-      if (cb.checked) replay(mark, 'check-pop-anim');
+      if (cb.checked) replay(row.querySelector('.mark'), 'check-pop-anim');
       updateCount();
     });
   });
 
-  // 底部 tab 试玩
+  // 底部 tab 试玩（弹跳已调小）
   const tabs = document.querySelectorAll('.tab-d');
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
       tabs.forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
-      // 点按弹跳
       replay(tab.querySelector('svg'), 'tab-bounce-anim');
       toast('正式应用里：点这里就切换到「' + tab.querySelector('span:last-child').textContent + '」页面');
     });
