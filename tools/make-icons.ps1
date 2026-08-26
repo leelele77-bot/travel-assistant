@@ -88,7 +88,7 @@ function Draw-Icon([int]$size, [bool]$rounded, [float]$contentScale, [string]$fi
   $smilePen = New-Object System.Drawing.Pen($ink, [float](2.2 * $k))
   $smilePen.StartCap = [System.Drawing.Drawing2D.LineCap]::Round
   $smilePen.EndCap = [System.Drawing.Drawing2D.LineCap]::Round
-  $g.DrawArc($smilePen, $off + 33 * $k, $off + 58 * $k, 14 * $k, 8 * $k, 180, 180)
+  $g.DrawArc($smilePen, $off + 33 * $k, $off + 58 * $k, 14 * $k, 8 * $k, 0, 180)
   $g.FillEllipse($cheekBrush, $off + (27 - 5) * $k, $off + (56 - 5) * $k, 10 * $k, 10 * $k)
   $g.FillEllipse($cheekBrush, $off + (53 - 5) * $k, $off + (56 - 5) * $k, 10 * $k, 10 * $k)
 
@@ -113,7 +113,7 @@ function Draw-Icon([int]$size, [bool]$rounded, [float]$contentScale, [string]$fi
   $g.FillEllipse($skinBrush, $off + (82 - 21) * $k, $off + (51 - 21) * $k, 42 * $k, 42 * $k)
   $g.FillEllipse($inkBrush, $off + (75 - 2.6) * $k, $off + (51 - 2.6) * $k, 5.2 * $k, 5.2 * $k)
   $g.FillEllipse($inkBrush, $off + (89 - 2.6) * $k, $off + (51 - 2.6) * $k, 5.2 * $k, 5.2 * $k)
-  $g.DrawArc($smilePen, $off + 75 * $k, $off + 58 * $k, 14 * $k, 8 * $k, 180, 180)
+  $g.DrawArc($smilePen, $off + 75 * $k, $off + 58 * $k, 14 * $k, 8 * $k, 0, 180)
   $g.FillEllipse($cheekBrush, $off + (69 - 5) * $k, $off + (56 - 5) * $k, 10 * $k, 10 * $k)
   $g.FillEllipse($cheekBrush, $off + (95 - 5) * $k, $off + (56 - 5) * $k, 10 * $k, 10 * $k)
 
