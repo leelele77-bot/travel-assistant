@@ -7,6 +7,23 @@ import {
 } from '../utils.js';
 import { navigate } from '../router.js';
 import { CHECKLIST_TEMPLATE } from '../data/seed-data.js';
+import { doodle } from '../doodles.js';
+
+// 行程卡封面底色（无照片时轮流用莫兰迪浅色）
+const COVER_BGS = ['var(--blue-soft)', 'var(--pink-soft)', 'var(--sage-soft)', 'var(--sun-soft)', 'var(--lav-soft)', 'var(--sand-soft)'];
+
+// 空状态场景插画（吉祥物+行李箱+问号气泡）
+const EMPTY_SCENE = `
+  <svg class="scene" viewBox="0 0 190 120" aria-hidden="true">
+    <circle cx="150" cy="26" r="34" fill="var(--pink-soft)" opacity=".7"/>
+    <g transform="translate(24,8) scale(1.5)"><use href="#doodle-sun" xlink:href="#doodle-sun"></use></g>
+    <g transform="translate(105,42) scale(1.1)"><use href="#doodle-suitcase" xlink:href="#doodle-suitcase"></use></g>
+    <g transform="translate(50,40)">
+      <rect x="0" y="0" width="48" height="28" rx="14" fill="#FFFFFF" opacity=".95"/>
+      <path d="M9,21 L16,9 L25,21 Z" fill="none" stroke="#4A4742" stroke-width="2.5" stroke-linejoin="round" opacity=".7"/>
+      <text x="35" y="19" text-anchor="middle" font-family="'ZCOOL KuaiLe','Microsoft YaHei',sans-serif" font-size="15" fill="#4A4742" opacity=".8">?</text>
+    </g>
+  </svg>`;
 
 // 把模板清单复制成某个行程自己的行前清单
 async function seedChecklist(tripId) {
@@ -48,9 +65,9 @@ export async function renderTrips(view) {
 
   view.innerHTML = `
     ${trips.length === 0
-      ? '<div class="empty"><span class="icon">✈️</span>还没有行程<br>点击右下角 ＋ 创建第一个行程吧</div>'
+      ? `<div class="empty">${EMPTY_SCENE}还没有行程<br>点击右下角 ＋ 创建第一个行程吧</div>`
       : ''}
-    ${trips.map(trip => tripCardHtml(trip, items, photoMap, expenseTotal)).join('')}
+    ${trips.map((trip, i) => tripCardHtml(trip, items, photoMap, expenseTotal, i)).join('')}
     <button class="fab" id="addTripBtn" aria-label="新建行程">＋</button>
   `;
 
@@ -61,7 +78,7 @@ export async function renderTrips(view) {
 }
 
 // 生成一张行程卡片
-function tripCardHtml(trip, items, photoMap, expenseTotal) {
+function tripCardHtml(trip, items, photoMap, expenseTotal, idx) {
   const tripItems = items.filter(i => i.tripId === trip.id);
   const dayCount = eachDay(trip.startDate, trip.endDate).length;
 
@@ -77,7 +94,7 @@ function tripCardHtml(trip, items, photoMap, expenseTotal) {
     <div class="card trip-card" data-id="${escapeHtml(trip.id)}">
       ${coverPhoto
         ? `<img class="trip-cover-img" style="width:100%;height:110px;object-fit:cover;display:block" src="${photoObjectUrl(coverPhoto)}" alt="">`
-        : '<div class="trip-cover"><span>✈️</span></div>'}
+        : `<div class="trip-cover" style="background:${COVER_BGS[idx % COVER_BGS.length]}">${doodle('plane', 64)}</div>`}
       <div class="trip-body">
         <div class="trip-name">${escapeHtml(trip.name)}</div>
         <div class="trip-meta">

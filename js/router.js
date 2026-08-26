@@ -33,7 +33,7 @@ function render(viewEl) {
   const sub = seg[2] || null;
 
   // ---- 顶部栏：标题 + 返回按钮 ----
-  document.getElementById('pageTitle').textContent = TITLES[page] || '旅行助手';
+  document.getElementById('pageTitle').textContent = TITLES[page] || 'LOVE TRAVEL';
   const backBtn = document.getElementById('backBtn');
   const isTopPage = (page === 'trips' || page === 'memos' || page === 'guide');
   backBtn.style.visibility = isTopPage ? 'hidden' : 'visible';

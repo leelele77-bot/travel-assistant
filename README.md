@@ -1,7 +1,7 @@
-# 旅行助手
+# LOVE TRAVEL
 
 随身旅行助手：行程记录、备忘录、目的地指南、天气速查、花费记账、行程分享。
-数据全部保存在你自己的设备里，无需注册账号，无需服务器。
+莫兰迪低饱和配色 · 无描边高级感设计。数据全部保存在你自己的设备里，无需注册账号，无需服务器。
 
 ## 怎么运行
 
@@ -13,8 +13,8 @@
 
 ### 让手机也能用
 
-- **临时试用（同一 WiFi）**：双击 **手机访问.bat**，把窗口里显示的地址（如 http://192.168.x.x:8080）输入手机浏览器即可。要求手机和电脑连同一个 WiFi。注意：这种方式不能安装到桌面、不能离线，正式使用请部署 GitHub Pages（见下文）。
-- **正式使用**：部署到 GitHub Pages 后，手机可安装到桌面、可离线使用。
+- **正式使用（推荐）**：线上版本 https://leelele77-bot.github.io/travel-assistant/ ，手机可安装到桌面、可离线使用。
+- **临时试用（同一 WiFi）**：双击 **手机访问.bat**，把窗口里显示的地址（如 http://192.168.x.x:8080）输入手机浏览器即可。注意：这种方式不能安装到桌面、不能离线。
 
 ## 怎么安装到手机 / 电脑
 
@@ -24,7 +24,7 @@
 - **iPhone**：Safari 打开网址 → 分享按钮 → 「添加到主屏幕」
 - **Windows**：Edge / Chrome 打开网址 → 地址栏右侧「安装」图标
 
-安装到本机后可以离线使用（天气需要联网，断网时会显示离线数据）。
+安装后：图标是「雾蓝底 + 小男孩小女孩插画 + TRAVEL」，应用名显示 **LOVE TRAVEL**，可以离线使用（天气需要联网，断网时会显示离线数据）。
 
 ## 功能一览
 
@@ -50,23 +50,28 @@
 
 ```
 index.html          页面外壳（唯一入口）
-css/style.css       全部样式（主色淡蓝 #5B9BD5）
-js/app.js           入口：开库、播种资料库、路由、离线缓存注册
+css/style.css       全部样式（莫兰迪配色 + 动效）
+js/app.js           入口：开库、播种资料库、插画注入、路由、离线缓存
 js/db.js            IndexedDB 本地数据库封装
 js/router.js        哈希路由（#/trips 等）
-js/utils.js         通用工具（日期、图片压缩、弹窗、提示）
+js/utils.js         通用工具（日期、图片压缩、弹窗、提示、动效重播）
+js/doodles.js       插画库（原创扁平插画精灵）
 js/weather.js       天气（Open-Meteo 免费 / 和风天气可选）
 js/share.js         行程分享网页生成
 js/pages/           各页面（行程/详情/记账/备忘录/指南/设置）
 js/data/seed-data.js 内置资料库内容 + 行前清单模板
+fonts/              标题字体：站酷快乐体（OFL 免费可商用）
 sw.js               离线缓存（修改代码发布前记得把 VERSION +1）
-manifest.json       PWA 清单
+manifest.json       PWA 清单（应用名 LOVE TRAVEL）
 tools/serve.ps1     内置迷你服务器
-tools/make-icons.ps1 图标自动生成（改颜色后重跑）
+tools/serve-lan.cjs 手机局域网访问服务器
+tools/make-icons.ps1 图标自动生成（雾蓝底+男孩女孩+TRAVEL）
+ui-preview.html     UI 视觉预览页（评审用）
 启动服务器.bat      双击运行软件
+手机访问.bat        局域网手机访问
 ```
 
-## 部署到 GitHub Pages（让手机也能访问）
+## 部署到 GitHub Pages
 
 1. 注册 GitHub 账号，新建一个仓库（名字用英文，例如 travel-assistant）
 2. 在本文件夹打开命令行，执行：
@@ -82,7 +87,7 @@ tools/make-icons.ps1 图标自动生成（改颜色后重跑）
 4. 约 1-2 分钟后，软件上线：`https://你的用户名.github.io/travel-assistant/`
 
 以后每次改完代码发布：
-1. 把 sw.js 里的 `VERSION` 加 1（如 v1 → v2）
+1. 把 sw.js 里的 `VERSION` 加 1（如 v4 → v5）
 2. 提交推送：
    ```
    git add .
@@ -95,5 +100,5 @@ tools/make-icons.ps1 图标自动生成（改颜色后重跑）
 
 - **改了代码没生效？** 浏览器按 Ctrl+Shift+R 强制刷新；还不行就在开发者工具 Application 里 Clear site data（注意：会清掉数据！先备份）
 - **天气显示不出来？** 检查网络；目的地城市名要填对（如「大阪」「曼谷」）；不行就在设置里填和风天气密钥
-- **图标不见了？** 运行 `tools/make-icons.ps1` 重新生成
-- **资料库想加新国家？** 编辑 `js/data/seed-data.js`，按格式加 DESTINATIONS 和 GUIDE_ARTICLES 条目；已安装的老用户需要在设置里恢复默认或清库重播种
+- **图标想换？** 改 `tools/make-icons.ps1` 里的颜色值后重跑脚本，再部署（记得 sw.js VERSION +1）
+- **资料库想加新国家？** 编辑 `js/data/seed-data.js`，按格式加 DESTINATIONS 和 GUIDE_ARTICLES 条目

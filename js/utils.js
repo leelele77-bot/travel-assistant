@@ -125,6 +125,14 @@ export function revokePhotoUrl(photoId) {
 
 // ---------- 界面辅助 ----------
 
+// 重播一个 CSS 动画：移除类 → 强制回流 → 加回类
+export function replayAnim(el, cls) {
+  if (!el) return;
+  el.classList.remove(cls);
+  void el.offsetWidth;
+  el.classList.add(cls);
+}
+
 // 底部轻提示
 export function showToast(msg) {
   let el = document.getElementById('toast');

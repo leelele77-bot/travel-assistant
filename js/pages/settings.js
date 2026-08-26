@@ -50,7 +50,7 @@ export async function renderSettings(view) {
         <div class="s-title">安装到手机/电脑</div>
         <div class="s-desc">安卓：Chrome 打开本页 → 菜单 → 「安装应用/添加到主屏幕」。<br>iPhone：Safari 打开本页 → 分享按钮 → 「添加到主屏幕」。<br>Windows：Edge/Chrome 地址栏右侧「安装」按钮。</div>
       </div>
-      <div class="version">旅行助手 v1.0 · 数据仅保存在本设备</div>
+      <div class="version">LOVE TRAVEL v2.0 · 数据仅保存在本设备</div>
     </div>
   `;
 

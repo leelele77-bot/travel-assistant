@@ -3,8 +3,9 @@
 
 import { openDB, dbGet, dbPut, dbPutAll } from './db.js';
 import { startRouter, navigate } from './router.js';
-import { showToast } from './utils.js';
+import { showToast, replayAnim } from './utils.js';
 import { GUIDE_ARTICLES, CHECKLIST_TEMPLATE } from './data/seed-data.js';
+import { injectDoodles } from './doodles.js';
 
 // 首次运行时把内置资料库播种进数据库（用户之后编辑的是数据库副本，不会丢）
 async function seedIfFirstRun() {
@@ -38,7 +39,16 @@ window.addEventListener('unhandledrejection', e => {
   await openDB();
   await seedIfFirstRun();
   const viewEl = document.getElementById('view');
+  injectDoodles(); // 注入插画精灵（底部导航等使用）
   document.getElementById('settingsBtn').addEventListener('click', () => navigate('#/settings'));
+  // 底部导航：点击时图标小弹跳
+  document.querySelectorAll('#tabbar a').forEach(a => {
+    a.addEventListener('click', () => {
+      if (!a.classList.contains('active')) {
+        replayAnim(a.querySelector('svg'), 'tab-bounce-anim');
+      }
+    });
+  });
   startRouter(viewEl);
   registerSW();
 })();

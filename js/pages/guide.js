@@ -5,6 +5,7 @@ import { escapeHtml, showToast } from '../utils.js';
 import { navigate } from '../router.js';
 import { DESTINATIONS, GUIDE_ARTICLES, SECTIONS } from '../data/seed-data.js';
 import { renderChecklist } from './tripDetail.js';
+import { doodle } from '../doodles.js';
 
 // ---------- 指南首页 ----------
 export async function renderGuideHome(view) {
@@ -26,7 +27,7 @@ export async function renderGuideHome(view) {
     <div class="dest-grid">
       ${DESTINATIONS.map(d => `
         <button class="dest-card" data-key="${d.key}">
-          <span class="flag">${d.flag}</span><span>${d.name}</span>
+          <span class="pin-svg">${doodle('pin', 32)}</span><span>${d.name}</span>
         </button>`).join('')}
     </div>
     <p class="hint">资料仅供参考，出发前请以官方最新信息为准</p>

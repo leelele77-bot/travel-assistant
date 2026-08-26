@@ -4,12 +4,13 @@
 import { dbGet, dbGetAll, dbGetAllByIndex, dbPut, dbDelete } from '../db.js';
 import {
   escapeHtml, newId, eachDay, weekdayCN, dateCN, todayStr, showToast,
-  openModal, closeModal, fileToResizedBlob, photoObjectUrl, revokePhotoUrl, formatMoney,
+  openModal, closeModal, fileToResizedBlob, photoObjectUrl, revokePhotoUrl, formatMoney, replayAnim,
 } from '../utils.js';
 import { navigate } from '../router.js';
 import { getWeather } from '../weather.js';
 import { shareTrip } from '../share.js';
 import { renderExpenseCard } from './expenses.js';
+import { doodle } from '../doodles.js';
 
 // 出行方式选项（图标 + 名称）
 export const TRANSPORTS = ['飞机', '火车', '地铁', '公交', '打车', '自驾', '步行', '轮船', '其他'];
@@ -299,7 +300,7 @@ export async function renderChecklist(container, tripId, onChanged, bare = false
   const doneCount = checks.filter(c => c.done).length;
 
   const inner = `
-    <div class="card-head">🧳 行前清单<span class="sub">${doneCount}/${checks.length}</span></div>
+    <div class="card-head"><span style="display:flex;align-items:center;gap:6px">${doodle('clipboard', 28)}🧳 行前清单</span><span class="sub">${doneCount}/${checks.length}</span></div>
     ${checks.map(checkItemHtml).join('') || '<div class="hint">清单是空的，在下面添加</div>'}
     <div class="add-row">
       <input class="input" id="newCheckInput" placeholder="添加新事项，如：带转换插头">
@@ -316,6 +317,7 @@ export async function renderChecklist(container, tripId, onChanged, bare = false
       c.done = cb.checked;
       await dbPut('checklistItems', c);
       cb.closest('.check-item').classList.toggle('done', cb.checked);
+      if (cb.checked) replayAnim(cb.closest('.check-item').querySelector('.mark'), 'check-pop-anim');
       const total = container.querySelectorAll('input[type=checkbox]').length;
       const done = container.querySelectorAll('input[type=checkbox]:checked').length;
       container.querySelector('.card-head .sub').textContent = `${done}/${total}`;
@@ -346,7 +348,8 @@ function checkItemHtml(c) {
     <div class="check-item ${c.done ? 'done' : ''}">
       <input type="checkbox" data-id="${c.id}" ${c.done ? 'checked' : ''}>
       <span class="title">${escapeHtml(c.title)}</span>
-      <button class="icon-btn del" data-id="${c.id}" style="color:var(--text-light)" aria-label="删除">✕</button>
+      <span class="mark">♥</span>
+      <button class="icon-btn del" data-id="${c.id}" style="color:var(--text-2)" aria-label="删除">✕</button>
     </div>`;
 }
 
@@ -362,10 +365,15 @@ async function fillWeather(box, city) {
     return;
   }
   box.innerHTML = `
-    <div class="weather-city">📍 ${escapeHtml(w.city)}</div>
-    <div class="weather-now">
-      <div class="weather-temp">${w.temp}°</div>
-      <div class="weather-text">${escapeHtml(w.text)}</div>
+    <div class="weather-top">
+      ${doodle('suncloud', 54)}
+      <div>
+        <div class="weather-city">📍 ${escapeHtml(w.city)}</div>
+        <div class="weather-now">
+          <div class="weather-temp">${w.temp}°</div>
+          <div class="weather-text">${escapeHtml(w.text)}</div>
+        </div>
+      </div>
     </div>
     <div class="weather-daily">
       ${(w.daily || []).map(d => `

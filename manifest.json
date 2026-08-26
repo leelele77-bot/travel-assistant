@@ -1,16 +1,16 @@
 {
-  "name": "旅行助手",
-  "short_name": "旅行助手",
-  "description": "随身旅行助手：行程记录、备忘录、目的地指南、天气速查",
+  "name": "LOVE TRAVEL",
+  "short_name": "LOVE TRAVEL",
+  "description": "LOVE TRAVEL：行程记录、备忘录、目的地指南、天气速查",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F5F8FC",
-  "theme_color": "#5B9BD5",
+  "background_color": "#F7F3EC",
+  "theme_color": "#A6B8C6",
   "lang": "zh-CN",
   "icons": [
-    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "./icons/icon-192.png?v=4", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/icon-512.png?v=4", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icons/icon-maskable-512.png?v=4", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

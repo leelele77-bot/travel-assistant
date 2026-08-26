@@ -6,6 +6,7 @@ import {
   fileToResizedBlob, photoObjectUrl, revokePhotoUrl,
 } from '../utils.js';
 import { navigate } from '../router.js';
+import { doodle } from '../doodles.js';
 
 // ---------- 备忘录列表 ----------
 export async function renderMemos(view) {
@@ -38,7 +39,8 @@ export async function renderMemos(view) {
 function memoListHtml(memos, photoMap, keyword) {
   const filtered = keyword ? memos.filter(m => (m.text || '').includes(keyword)) : memos;
   if (!filtered.length) {
-    return `<div class="empty"><span class="icon">${keyword ? '🔍' : '📝'}</span>${keyword ? '没有找到相关内容' : '还没有备忘录<br>点击右下角 ＋ 记下第一笔'}</div>`;
+    if (keyword) return '<div class="empty"><span class="icon">🔍</span>没有找到相关内容</div>';
+    return `<div class="empty">${doodle('note', 84)}<br>还没有备忘录<br>点击右下角 ＋ 记下第一笔</div>`;
   }
   return filtered.map(m => {
     const firstPhoto = (m.photoIds || []).map(id => photoMap.get(id)).find(Boolean);

@@ -5,15 +5,16 @@ import {
   escapeHtml, newId, todayStr, eachDay, dateCN, weekdayCN,
   showToast, openModal, closeModal, formatMoney,
 } from '../utils.js';
+import { doodle } from '../doodles.js';
 
-// 花费类别（颜色用于彩条和标签）
+// 花费类别（莫兰迪配色）
 export const EXPENSE_CATEGORIES = [
-  { key: '交通', color: '#5B9BD5' },
-  { key: '住宿', color: '#9B7EDE' },
-  { key: '餐饮', color: '#F0A35E' },
-  { key: '门票', color: '#57B894' },
-  { key: '购物', color: '#E87A9A' },
-  { key: '其他', color: '#9AA7B5' },
+  { key: '交通', color: '#A6B8C6' },
+  { key: '住宿', color: '#B7A8C0' },
+  { key: '餐饮', color: '#D9A8A5' },
+  { key: '门票', color: '#B5C4B1' },
+  { key: '购物', color: '#E3C88F' },
+  { key: '其他', color: '#D6C7B0' },
 ];
 const CAT_COLOR = Object.fromEntries(EXPENSE_CATEGORIES.map(c => [c.key, c.color]));
 
@@ -24,7 +25,7 @@ export async function renderExpenseCard(container, trip, onChanged) {
 
   container.innerHTML = `
     <div class="card">
-      <div class="card-head">💰 花费<span class="sub">${formatMoney(total)}</span></div>
+      <div class="card-head"><span style="display:flex;align-items:center;gap:6px">${doodle('coin', 28)}💰 花费</span><span class="sub">${formatMoney(total)}</span></div>
       <div id="catSummary">${catSummaryHtml(expenses)}</div>
       <div id="expenseList" style="margin-top:6px">${expenseListHtml(expenses)}</div>
       <button class="btn btn-primary btn-sm btn-block" id="addExpenseBtn" style="margin-top:10px">＋ 记一笔</button>

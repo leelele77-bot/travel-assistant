@@ -2,7 +2,7 @@
  * 重要：每次修改代码并发布后，都要把下面 VERSION 加 1（v1 → v2 → v3……），
  * 否则手机/电脑上可能一直用旧版本。
  */
-var VERSION = 'v3';
+var VERSION = 'v4';
 var APP_SHELL = 'app-shell-' + VERSION;
 
 // 需要预先缓存的全部文件（相对路径，适配 GitHub Pages 子目录）
@@ -15,6 +15,7 @@ var SHELL_FILES = [
   './js/db.js',
   './js/router.js',
   './js/utils.js',
+  './js/doodles.js',
   './js/weather.js',
   './js/share.js',
   './js/pages/trips.js',
@@ -27,7 +28,8 @@ var SHELL_FILES = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/apple-touch-icon.png',
+  './fonts/ZCOOLKuaiLe-Regular.ttf'
 ];
 
 // 安装：把外壳文件全部缓存好（个别文件失败不影响在线使用）
